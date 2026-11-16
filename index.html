@@ -15,7 +15,7 @@
     
     <style>
         /* ==============================================================
-           1. ARQUITECTURA BASE Y SISTEMA MULTI-TEMA
+           1. ARQUITECTURA BASE Y SISTEMA MULTI-TEMA (9 PALETAS)
            ============================================================== */
         :root {
             --font-main: 'Nunito', -apple-system, sans-serif;
@@ -72,6 +72,38 @@
             --text: #4a3b3d; --text-muted: #857476; --text-tertiary: #b5a4a6;
             --accent: #d97a8c; --accent-hover: #b56574; --accent-glow: rgba(217, 122, 140, 0.15);
             --sys-green: #52b788; --sys-yellow: #e9c46a; --sys-red: #e56b6f;
+        }
+
+        /* 6. VERDE BOSQUE PAV (Proyecto EPP) */
+        body[data-theme="pav-forest"] {
+            --bg: #FDFBF7; --surface: #FFFFFF; --surface2: #E0EBE4; --border: #D3DDD7; --border-light: #E9EFEA;
+            --text: #1C231F; --text-muted: #6B7A70; --text-tertiary: #9AA89F;
+            --accent: #274E37; --accent-hover: #1A3826; --accent-glow: rgba(39, 78, 55, 0.2);
+            --sys-green: #208b59; --sys-yellow: #d97706; --sys-red: #dc2626;
+        }
+
+        /* 7. VERDE PASTEL (Proyecto EPP) */
+        body[data-theme="pastel-green"] {
+            --bg: #F2FBF5; --surface: #FFFFFF; --surface2: #E6F4EA; --border: #CDE2D4; --border-light: #E1EFE6;
+            --text: #2D4035; --text-muted: #60796B; --text-tertiary: #8AA497;
+            --accent: #50A775; --accent-hover: #3D8C5F; --accent-glow: rgba(80, 167, 117, 0.2);
+            --sys-green: #10b981; --sys-yellow: #f59e0b; --sys-red: #ef4444;
+        }
+
+        /* 8. TECNOLOGÍA FUTURISTA (Proyecto EPP - Inspiración Lusion) */
+        body[data-theme="futuristic"] {
+            --bg: #050505; --surface: #0a0a0a; --surface2: #141414; --border: #222222; --border-light: #1a1a1a;
+            --text: #e0e0e0; --text-muted: #888888; --text-tertiary: #555555;
+            --accent: #00ffcc; --accent-hover: #00ccaa; --accent-glow: rgba(0, 255, 204, 0.3);
+            --sys-green: #00ffaa; --sys-yellow: #ffee00; --sys-red: #ff0055;
+        }
+
+        /* 9. ALTO CONTRASTE / COLORBLIND (Proyecto EPP) */
+        body[data-theme="high-contrast"] {
+            --bg: #000000; --surface: #111111; --surface2: #222222; --border: #ffffff; --border-light: #888888;
+            --text: #ffffff; --text-muted: #dddddd; --text-tertiary: #bbbbbb;
+            --accent: #ffff00; --accent-hover: #cccc00; --accent-glow: rgba(255, 255, 0, 0.4);
+            --sys-green: #00ffff; --sys-yellow: #ffff00; --sys-red: #ff5555;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -205,7 +237,7 @@
         .ms-header.disabled { background: var(--bg); cursor: not-allowed; color: var(--text-tertiary); }
         .ms-options {
             position: absolute; top: calc(100% + 4px); left: 0; right: 0; background: var(--surface);
-            border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: 0 10px 25px rgba(0,0,0,0.15);
             max-height: 220px; overflow-y: auto; z-index: 1000; display: none; flex-direction: column; padding: 8px; gap:2px;
         }
         .ms-options.show { display: flex; }
@@ -228,7 +260,7 @@
            ============================================================== */
         .app-layout { display: flex; flex: 1; width: 100%; overflow: hidden; }
         
-        .sidebar { flex: 0 0 320px; background: var(--surface); padding: 20px; border-right: 1px solid var(--border); display: flex; flex-direction: column; overflow-y: auto; }
+        .sidebar { flex: 0 0 460px; background: var(--surface); padding: 20px; border-right: 1px solid var(--border); display: flex; flex-direction: column; overflow-y: auto; }
         .main-area { flex: 1; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); }
         
         /* Tablas Comunes */
@@ -261,11 +293,7 @@
         /* ==============================================================
            7. COMPONENTES ESPECÍFICOS: ETIQUETAS
            ============================================================== */
-        .resultados-busqueda { background: var(--surface); border: 1px solid var(--border); max-height: 200px; overflow-y: auto; display: none; margin-top: 4px; border-radius: var(--radius-md); position: absolute; width: 100%; z-index: 999; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
-        .resultado-item { padding: 10px 12px; cursor: pointer; border-bottom: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center; }
-        .resultado-item:hover { background: var(--surface2); }
         .badge-stock { background: var(--bg); color: var(--text); padding: 3px 8px; border-radius: var(--radius-sm); font-size: 10px; font-weight: 800; border: 1px solid var(--border);}
-        .badge-ubica { background: var(--accent); color: var(--surface); padding: 3px 8px; border-radius: var(--radius-sm); font-size: 10px; font-weight: 800; } 
         
         .fila-inputs { display: flex; gap: 8px; margin-bottom: 8px; }
         .fila-inputs > * { flex: 1; }
@@ -319,7 +347,7 @@
         .t-code { font-size: 8.5pt; font-weight: 900; color: #000; }
 
         /* ==============================================================
-           8. CSS DE IMPRESIÓN
+           8. CSS DE IMPRESIÓN 
            ============================================================== */
         @media print {
             body { background: #ffffff !important; color: #000000 !important; }
@@ -345,13 +373,21 @@
         <h1>Hub Logístico <span class="accent-dot">·</span> <span style="color: var(--text-muted); font-weight: 600;">Inventario y Etiquetas</span></h1>
         
         <div class="upload-zone-container">
-            <!-- SELECTOR MULTI-TEMA -->
+            <!-- SELECTOR MULTI-TEMA (9 Paletas) -->
             <select id="theme-selector" class="pl-select" style="width: auto; height: 34px; font-weight: 700;" onchange="document.body.setAttribute('data-theme', this.value)">
-                <option value="pastel-blue" selected>🟦 Azul Pastel</option>
-                <option value="corporate">🌌 Corporate Blue</option>
-                <option value="grayscale">⬛ Escala de Grises</option>
-                <option value="tricolor">🔴 Azul, Rojo y Blanco</option>
-                <option value="pastel-pink">🌸 Rosado Pastel</option>
+                <optgroup label="Diseños Actuales">
+                    <option value="pastel-blue" selected>🟦 Azul Pastel</option>
+                    <option value="corporate">🌌 Corporate Blue</option>
+                    <option value="grayscale">⬛ Escala de Grises</option>
+                    <option value="tricolor">🔴 Azul, Rojo y Blanco</option>
+                    <option value="pastel-pink">🌸 Rosado Pastel</option>
+                </optgroup>
+                <optgroup label="Proyecto EPP Parque">
+                    <option value="pav-forest">🌲 Verde Bosque PAV</option>
+                    <option value="pastel-green">🍵 Verde Pastel</option>
+                    <option value="futuristic">⚡ Tecnología Futurista</option>
+                    <option value="high-contrast">👁️ Alto Contraste (Accesibilidad)</option>
+                </optgroup>
             </select>
 
             <!-- Carga Excel Maestro -->
@@ -397,7 +433,7 @@
         <div class="app-layout">
             
             <!-- Sidebar Inventario -->
-            <aside class="sidebar">
+            <aside class="sidebar" style="flex: 0 0 320px;">
                 <div class="filter-group">
                     <label>Bodega (Almacén)</label>
                     <select id="inv-sel-bodega" class="pl-select" disabled>
@@ -496,8 +532,8 @@
     <div id="tab-lbl" class="tab-content">
         <div class="app-layout">
             
-            <!-- Sidebar Etiquetas -->
-            <aside class="sidebar" style="flex: 0 0 350px;">
+            <!-- Sidebar Etiquetas (Más Ancho) -->
+            <aside class="sidebar" style="flex: 0 0 460px;">
                 
                 <div class="filter-group">
                     <label>Bodega de Trabajo:</label>
@@ -506,25 +542,29 @@
                     </select>
                 </div>
                 
-                <!-- Botón de extracción masiva -->
                 <button class="btn-outline" id="lbl-btn-bulk" style="margin-bottom:15px;" onclick="LblApp.cargarBodegaCompleta()">
                     📦 Extraer productos (Stock > 0)
                 </button>
 
-                <!-- Buscador de Producto Individual -->
+                <!-- Select Múltiple para Buscador Individual de Productos -->
                 <div class="filter-group" style="position: relative;">
-                    <label>1. Buscar Producto Individual:</label>
-                    <input type="text" id="lbl-search" class="pl-input" placeholder="Código o descripción..." autocomplete="off" disabled>
-                    <div id="lbl-search-results" class="resultados-busqueda"></div>
-                </div>
-
-                <!-- Bloque dinámico Agregar Individual -->
-                <div id="lbl-add-block" style="display:none; background: var(--surface2); padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--accent); margin-bottom: 15px;">
-                    <span id="lbl-add-txt" style="font-size: 11px; display:block; margin-bottom: 10px; line-height:1.3;"></span>
-                    <div style="display:flex; gap:10px; align-items:center;">
-                        <input type="number" id="lbl-add-qty" class="pl-input" value="1" min="1" style="width:70px;">
-                        <button class="btn-primary" style="margin:0; width:auto; flex:1;" onclick="LblApp.agregarIndividual()">➕ Ingresar</button>
+                    <label>1. Seleccionar Productos Individuales:</label>
+                    <div class="multi-select" id="ms-lbl-producto">
+                        <div class="ms-header disabled" id="header-lbl-producto" onclick="LblApp.toggleDropdown('lbl-producto')">
+                            Buscar y seleccionar... <span><i class="fa-solid fa-chevron-down"></i></span>
+                        </div>
+                        <div class="ms-options" id="options-lbl-producto" style="padding: 0;">
+                            <div style="padding: 8px; border-bottom: 1px solid var(--border-light); position: sticky; top: 0; background: var(--surface); z-index: 2;">
+                                <input type="text" id="lbl-search-prod" class="pl-input" placeholder="Buscar código o descripción..." oninput="LblApp.renderProdList(this.value)">
+                            </div>
+                            <div id="list-lbl-producto" style="max-height: 250px; overflow-y: auto; padding: 8px;">
+                                <!-- Se llena dinámicamente -->
+                            </div>
+                        </div>
                     </div>
+                    <button class="btn-outline" style="margin-top: 5px; height: 28px; width: 100%;" onclick="LblApp.agregarProdsSeleccionados()">
+                        ➕ Agregar Productos Seleccionados
+                    </button>
                 </div>
 
                 <!-- Select Múltiple para Ubicaciones (Etiquetas) -->
@@ -537,7 +577,7 @@
                         <div class="ms-options" id="options-lbl-ubicacion"></div>
                     </div>
                     <button class="btn-outline" style="margin-top: 5px; height: 28px; width: 100%;" onclick="LblApp.agregarUbicacionesSeleccionadas()">
-                        ➕ Agregar Selección
+                        ➕ Agregar Selección de Ubicaciones
                     </button>
                 </div>
 
@@ -651,6 +691,8 @@
                 if (stored) {
                     try {
                         const parsedData = JSON.parse(stored);
+                        
+                        // Forzamos a que el stock físico sea null (para no guardar lo digitado)
                         this.data = parsedData.map(item => ({...item, fisico: null}));
                         
                         document.getElementById('txt-excel-status').innerHTML = `<span style="color:var(--sys-green); font-weight:700;">Memoria Recuperada (${this.data.length} reg)</span>`;
@@ -721,14 +763,16 @@
                                     familia: familiaVal,
                                     desc: String(row[kDesc] || row[3] || '').trim(),
                                     stock: parseFloat(row[kCant]) || 0,
-                                    fisico: null
+                                    fisico: null 
                                 };
                             }).filter(r => r.codigo !== '' && !r.codigo.toLowerCase().includes('nº producto'));
                             
                             document.getElementById('txt-excel-status').innerHTML = `<span style="color:var(--sys-green); font-weight:700;">Cargado (${this.data.length} reg)</span>`;
                             
+                            // Guardar solo la base en Local Storage
                             localStorage.setItem('hub_logistico_excel_base', JSON.stringify(this.data));
                             
+                            // Cargar datos en módulos
                             InvApp.loadData();
                             LblApp.loadData();
                         }
@@ -741,11 +785,11 @@
             }
         };
 
+        // Cierra los menús flotantes al hacer clic afuera
         document.addEventListener('click', (e) => {
             if (!e.target.closest('.multi-select')) {
                 document.querySelectorAll('.ms-options').forEach(el => el.classList.remove('show'));
             }
-            if(e.target.id !== 'lbl-search') document.getElementById('lbl-search-results').style.display = 'none';
         });
 
         // --- MÓDULO 1: INVENTARIO FÍSICO ---
@@ -1031,18 +1075,19 @@
         // --- MÓDULO 2: IMPRESIÓN ETIQUETAS ---
         const LblApp = {
             queue: [],
-            selectedProduct: null,
+            stagedProductIds: new Set(),
             sortAsc: true,
 
             reset() {
                 document.getElementById('lbl-sel-bodega').innerHTML = '<option value="">Cargue maestro...</option>';
                 document.getElementById('lbl-sel-bodega').disabled = true;
-                document.getElementById('lbl-search').value = '';
-                document.getElementById('lbl-search').disabled = true;
                 
                 this.populateMultiSelect('lbl-ubicacion', [], 'Seleccionar ubicaciones');
+                this.populateMultiSelect('lbl-producto', [], 'Buscar y seleccionar...');
+                document.getElementById('lbl-search-prod').value = '';
                 
                 this.queue = [];
+                this.stagedProductIds.clear();
                 this.renderQueue();
                 document.getElementById('lbl-print-container').innerHTML = '';
             },
@@ -1052,9 +1097,11 @@
                 const sel = document.getElementById('lbl-sel-bodega');
                 sel.innerHTML = bodegas.map(b => `<option value="${b}">${b}</option>`).join('');
                 sel.disabled = false;
-                document.getElementById('lbl-search').disabled = false;
+                
+                document.getElementById('header-lbl-producto').classList.remove('disabled');
                 
                 this.updateMultiSelects();
+                this.renderProdList(); 
             },
 
             toggleDropdown(id) {
@@ -1105,6 +1152,7 @@
                 }
                 const ubicaciones = [...new Set(GlobalApp.data.filter(i => i.bodega === bodega).map(i => i.ubicacion))].sort();
                 this.populateMultiSelect('lbl-ubicacion', ubicaciones, 'Seleccionar ubicaciones');
+                this.renderProdList(); 
             },
 
             agregarUbicacionesSeleccionadas() {
@@ -1157,46 +1205,89 @@
                 }
             },
 
-            searchIndividual(term) {
-                const resDiv = document.getElementById('lbl-search-results');
-                resDiv.innerHTML = '';
-                if(!term) { resDiv.style.display = 'none'; return; }
+            handleProdChange(cb) {
+                if(cb.checked) this.stagedProductIds.add(cb.value);
+                else this.stagedProductIds.delete(cb.value);
                 
+                const header = document.getElementById('header-lbl-producto');
+                const count = this.stagedProductIds.size;
+                if (count === 0) header.innerHTML = `Buscar y seleccionar... <span><i class="fa-solid fa-chevron-down"></i></span>`;
+                else if (count === 1) header.innerHTML = `1 producto seleccionado <span><i class="fa-solid fa-chevron-down"></i></span>`;
+                else header.innerHTML = `${count} productos seleccionados <span><i class="fa-solid fa-chevron-down"></i></span>`;
+            },
+
+            renderProdList(term = '') {
+                const list = document.getElementById('list-lbl-producto');
                 const bodega = document.getElementById('lbl-sel-bodega').value;
-                const match = GlobalApp.data.filter(p => p.bodega === bodega && (p.codigo.toLowerCase().includes(term) || p.desc.toLowerCase().includes(term)));
+                if(!bodega) return;
+
+                let filtered = GlobalApp.data.filter(p => p.bodega === bodega);
+                if(term) {
+                    const q = term.toLowerCase();
+                    filtered = filtered.filter(p => p.codigo.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q));
+                }
+
+                const selectedProds = GlobalApp.data.filter(p => this.stagedProductIds.has(p.id));
+                const selectedIds = new Set(selectedProds.map(p => p.id));
                 
-                if(match.length > 0) {
-                    resDiv.innerHTML = match.map(p => `
-                        <div class="resultado-item" onclick="LblApp.selectSearch('${p.id}')">
-                            <div style="font-size:11px; color:var(--text);"><strong>${p.codigo}</strong><br>${p.desc}</div>
-                            <div style="text-align:right;"><span class="badge-stock">Stk: ${p.stock}</span></div>
+                const toRender = [];
+                for(let p of filtered) {
+                    if(!selectedIds.has(p.id)) toRender.push(p);
+                    if(toRender.length >= 100) break; 
+                }
+
+                const finalRender = [...selectedProds, ...toRender];
+                
+                if (finalRender.length === 0) {
+                    list.innerHTML = `<div style="padding: 10px; color: var(--text-tertiary); text-align: center;">No se encontraron resultados</div>`;
+                    return;
+                }
+
+                list.innerHTML = finalRender.map(p => {
+                    const isChecked = this.stagedProductIds.has(p.id) ? 'checked' : '';
+                    return `
+                    <label class="ms-option-label" style="align-items:flex-start; padding: 10px; border-bottom: 1px solid var(--border-light);">
+                        <input type="checkbox" value="${p.id}" ${isChecked} onchange="LblApp.handleProdChange(this)" style="margin-top:2px;">
+                        <div style="line-height:1.3; width:100%;">
+                            <strong style="color:var(--accent); font-size:12px;">${p.codigo}</strong><br>
+                            <span style="font-size:11px; color:var(--text); display:block; margin-bottom:4px;">${p.desc}</span>
+                            <span class="badge-stock">Stk: ${p.stock}</span>
                         </div>
-                    `).join('');
-                    resDiv.style.display = 'block';
-                } else resDiv.style.display = 'none';
+                    </label>`;
+                }).join('');
             },
 
-            selectSearch(id) {
-                this.selectedProduct = GlobalApp.data.find(p => p.id === id);
-                document.getElementById('lbl-search').value = '';
-                document.getElementById('lbl-search-results').style.display = 'none';
-                
-                document.getElementById('lbl-add-txt').innerHTML = `<strong style="color:var(--accent);">${this.selectedProduct.codigo}</strong><br><span style="color:var(--text);">${this.selectedProduct.desc}</span>`;
-                document.getElementById('lbl-add-qty').value = this.selectedProduct.stock > 0 ? this.selectedProduct.stock : 1;
-                document.getElementById('lbl-add-block').style.display = 'block';
-            },
-
-            agregarIndividual() {
-                if(!this.selectedProduct) return;
-                let q = parseInt(document.getElementById('lbl-add-qty').value) || 1;
-                this.queue.push({
-                    codigo: this.selectedProduct.codigo, desc: this.selectedProduct.desc,
-                    ubicacion: this.selectedProduct.ubicacion, bodega: this.selectedProduct.bodega,
-                    cantidad: q, oc: ""
+            agregarProdsSeleccionados() {
+                if(this.stagedProductIds.size === 0) {
+                    alert("Selecciona al menos un producto.");
+                    return;
+                }
+                let added = 0;
+                this.stagedProductIds.forEach(id => {
+                    const p = GlobalApp.data.find(x => x.id === id);
+                    if(p) {
+                        const existe = this.queue.find(item => item.codigo === p.codigo);
+                        if(!existe) {
+                            this.queue.push({
+                                codigo: p.codigo, desc: p.desc,
+                                ubicacion: p.ubicacion, bodega: p.bodega,
+                                cantidad: p.stock > 0 ? p.stock : 1, oc: ""
+                            });
+                            added++;
+                        }
+                    }
                 });
-                this.renderQueue();
-                document.getElementById('lbl-add-block').style.display = 'none';
-                this.selectedProduct = null;
+                
+                if(added > 0) {
+                    this.renderQueue();
+                } else {
+                    alert("Los productos seleccionados ya estaban en la cola de impresión.");
+                }
+                
+                this.stagedProductIds.clear();
+                this.handleProdChange({checked: false, value: 'dummy'}); 
+                this.renderProdList(document.getElementById('lbl-search-prod').value); 
+                document.getElementById('options-lbl-producto').classList.remove('show');
             },
 
             toggleManualAdd() {
@@ -1213,7 +1304,7 @@
                 const cod = document.getElementById('man-cod').value.trim();
                 const desc = document.getElementById('man-desc').value.trim();
                 const bod = document.getElementById('man-bod').value.trim() || document.getElementById('lbl-sel-bodega').value;
-                const ubi = document.getElementById('man-ubi').value.trim() || "S/U";
+                const ubi = document.getElementById('man-ubi').value.trim() || ""; 
                 const oc = document.getElementById('man-oc').value.trim();
                 let cant = parseInt(document.getElementById('man-cant').value);
                 
@@ -1466,6 +1557,7 @@
                             content.className = 'label-content'; content.draggable = true;
                             LblApp.makeDraggable(content);
                             
+                            let redCls = (item.ubicacion === "OC-PDF" || item.ubicacion === "S/U") ? "val-red" : "";
                             let blueCls = item.oc ? "val-blue" : "";
                             
                             content.innerHTML = `
@@ -1475,7 +1567,7 @@
                                 </div>
                                 <div class="left-col">
                                     <div class="data-group"><div class="t-title">BODEGA</div><div class="t-value">${item.bodega}</div></div>
-                                    <div class="data-group"><div class="t-title">UBICACIÓN</div><div class="t-value">${item.ubicacion || ''}</div></div>
+                                    <div class="data-group"><div class="t-title">UBICACIÓN</div><div class="t-value ${redCls}">${item.ubicacion || '-'}</div></div>
                                     <div class="data-group"><div class="t-title">O. COMPRA</div><div class="t-value ${blueCls}">${item.oc || '-'}</div></div>
                                 </div>
                                 <div class="divider-print"></div>
@@ -1547,9 +1639,9 @@
         // Listeners Etiquetas
         document.getElementById('lbl-sel-bodega').addEventListener('change', () => { 
             LblApp.updateMultiSelects();
-            document.getElementById('lbl-search').value = ''; document.getElementById('lbl-search-results').style.display='none'; 
+            document.getElementById('lbl-search-prod').value = ''; 
+            LblApp.renderProdList();
         });
-        document.getElementById('lbl-search').addEventListener('input', e => LblApp.searchIndividual(e.target.value.toLowerCase()));
 
     </script>
 </body>
