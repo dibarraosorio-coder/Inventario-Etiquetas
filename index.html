@@ -362,6 +362,31 @@
         .tag { background: var(--surface2); color: var(--accent); padding: 4px 10px; border-radius: 12px; font-weight: 800; border: 1px solid var(--border); font-size: 11px; display: inline-block; }
         .badge-bodega-cell { background: var(--surface2); color: var(--text); padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; border: 1px solid var(--border); white-space: nowrap; display: inline-block; }
         .badge-multi-sku { background: var(--accent-glow); color: var(--accent); padding: 1px 6px; border-radius: 10px; font-size: 9px; font-weight: 800; margin-left: 6px; border: 1px solid var(--border); vertical-align: middle; text-transform: none; }
+        .code-copy {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 2px 6px;
+            margin-left: -6px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+        .code-copy:hover {
+            background: var(--surface2);
+        }
+        .code-copy .copy-ico {
+            font-size: 11px;
+            opacity: 0;
+            transition: opacity 0.15s ease, color 0.15s ease;
+        }
+        .code-copy:hover .copy-ico,
+        .code-copy.copied .copy-ico {
+            opacity: 1;
+        }
+        .code-copy.copied .copy-ico {
+            color: var(--sys-green);
+        }
         
         .bridge-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
         .bridge-select { width: auto; height: 30px; font-size: 11px; font-weight: 700; padding: 0 8px; color: var(--text); background: var(--bg); }
@@ -897,6 +922,39 @@
                 this.toastTimer = setTimeout(() => {
                     el.classList.remove('show');
                 }, 3200);
+            },
+            copyCode(el) {
+                const code = el.dataset.code || '';
+                if (!code) return;
+
+                const onSuccess = () => {
+                    const ico = el.querySelector('.copy-ico');
+                    el.classList.add('copied');
+                    if (ico) ico.className = 'fa-solid fa-check copy-ico';
+                    this.showToast(`Código ${code} copiado`);
+                    setTimeout(() => {
+                        el.classList.remove('copied');
+                        if (ico) ico.className = 'fa-regular fa-copy copy-ico';
+                    }, 1200);
+                };
+
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(code).then(onSuccess).catch(() => this.fallbackCopy(code, onSuccess));
+                } else {
+                    this.fallbackCopy(code, onSuccess);
+                }
+            },
+
+            fallbackCopy(text, callback) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                if (callback) callback();
             },
 
             // --- SISTEMA DE AUTOGUARDADO (SOLO MAESTRO) ---
@@ -1465,7 +1523,7 @@
                     return `<tr>
                         <td><span class="badge-bodega-cell">${GlobalApp.escapeHtml(r.bodega)}</span></td>
                         <td>${GlobalApp.escapeHtml(r.ubicacion)}</td>
-                        <td style="font-family:monospace; font-weight:800; color:var(--accent); font-size:13px; white-space:nowrap;">${GlobalApp.escapeHtml(r.codigo)}${multiBadge}</td>
+                        <td style="font-family:monospace; font-weight:800; color:var(--accent); font-size:13px; white-space:nowrap;"><span class="code-copy" data-code="${GlobalApp.escapeHtml(r.codigo)}" onclick="GlobalApp.copyCode(this)" title="Clic para copiar código">${GlobalApp.escapeHtml(r.codigo)}<i class="fa-regular fa-copy copy-ico"></i></span>${multiBadge}</td>
                         <td>${GlobalApp.escapeHtml(r.desc)}</td>
                         <td style="text-align:center; font-weight:700; font-family:monospace; font-size:13px;">${r.stock}</td>
                         <td style="text-align:center;"><input type="number" class="input-fisico" placeholder="0" value="${fVal}" oninput="InvApp.updateFisico('${r.id}', this.value)"></td>
