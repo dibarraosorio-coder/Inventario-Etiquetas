@@ -273,7 +273,7 @@
         }
 
         .toggle-wrap { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: var(--surface); border-radius: var(--radius-sm); border: 1px solid var(--border); height: 34px; cursor: pointer; margin-bottom:12px;}
-        .toggle-wrap label { font-size:11px; font-weight:800; color:var(--text); text-transform:uppercase; margin:0; cursor:pointer;}
+        .toggle-wrap label { font-size:11px; font-weight:800; color:var(--text); text-transform:uppercase; margin:0; cursor:pointer; display:flex; align-items:center; gap:4px;}
         input[type="checkbox"].ios-switch { appearance: none; width: 34px; height: 18px; background: var(--border-light); border-radius: 20px; position: relative; cursor: pointer; outline: none; transition: background 0.3s; flex-shrink: 0; margin: 0; border: 1px solid var(--border);}
         input[type="checkbox"].ios-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; background: #fff; border-radius: 50%; transition: transform 0.3s; box-shadow: 0 2px 4px rgba(0,0,0,0.2);}
         input[type="checkbox"].ios-switch:checked { background: var(--accent); border-color: var(--accent);}
@@ -361,7 +361,7 @@
         .metrics-bar { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; border-bottom: 1px solid var(--border); background: var(--surface); gap: 12px; flex-wrap: wrap; }
         .tag { background: var(--surface2); color: var(--accent); padding: 4px 10px; border-radius: 12px; font-weight: 800; border: 1px solid var(--border); font-size: 11px; display: inline-block; }
         .badge-bodega-cell { background: var(--surface2); color: var(--text); padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; border: 1px solid var(--border); white-space: nowrap; display: inline-block; }
-        .badge-multi-sku { background: var(--accent-glow); color: var(--accent); padding: 1px 6px; border-radius: 10px; font-size: 9px; font-weight: 800; margin-left: 6px; border: 1px solid var(--border); vertical-align: middle; }
+        .badge-multi-sku { background: var(--accent-glow); color: var(--accent); padding: 1px 6px; border-radius: 10px; font-size: 9px; font-weight: 800; margin-left: 6px; border: 1px solid var(--border); vertical-align: middle; text-transform: none; }
         
         .bridge-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
         .bridge-select { width: auto; height: 30px; font-size: 11px; font-weight: 700; padding: 0 8px; color: var(--text); background: var(--bg); }
@@ -631,6 +631,15 @@
                 <div class="toggle-wrap" onclick="document.getElementById('inv-hide-zero').click()">
                     <label>Ocultar Stock en 0</label>
                     <input type="checkbox" id="inv-hide-zero" class="ios-switch" onclick="event.stopPropagation()">
+                </div>
+
+                <!-- Switch Solo productos en más de 1 ubicación -->
+                <div class="toggle-wrap" onclick="document.getElementById('inv-only-multi').click()" title="Filtra directamente los productos que están en 2 o más ubicaciones/bodegas">
+                    <label>
+                        <span>Solo +1 Ubicación</span>
+                        <span id="inv-multi-badge" class="badge-multi-sku" style="display:none; margin-left:4px;">0</span>
+                    </label>
+                    <input type="checkbox" id="inv-only-multi" class="ios-switch" onclick="event.stopPropagation()">
                 </div>
 
                 <!-- Switch Imprimir con Ubicaciones -->
@@ -1015,6 +1024,8 @@
                 this.populateBodegaMultiSelect([]);
                 document.getElementById('inv-search').value = '';
                 document.getElementById('inv-search').disabled = true;
+                document.getElementById('inv-only-multi').checked = false;
+                document.getElementById('inv-multi-badge').style.display = 'none';
                 document.getElementById('inv-btn-pdf').disabled = true;
                 document.getElementById('inv-btn-send-lbl').disabled = true;
                 document.getElementById('inv-send-count').textContent = '0';
@@ -1165,6 +1176,7 @@
             applyFilters() {
                 const selectedBodegas = this.getSelectedBodegas();
                 const hideZero = document.getElementById('inv-hide-zero').checked;
+                const onlyMulti = document.getElementById('inv-only-multi').checked;
                 
                 const searchVal = GlobalApp.normalizeSearch(document.getElementById('inv-search').value).trim();
                 const searchTerms = searchVal.split(' ').filter(term => term !== '');
@@ -1172,7 +1184,7 @@
                 const selUbiArray = Array.from(document.querySelectorAll('#options-ubicacion input:checked')).map(cb => cb.value);
                 const selFamArray = Array.from(document.querySelectorAll('#options-familia input:checked')).map(cb => cb.value);
 
-                this.filtered = GlobalApp.data.filter(item => {
+                const baseFiltered = GlobalApp.data.filter(item => {
                     let match = selectedBodegas.includes(item.bodega);
                     if(selUbiArray.length > 0) match = match && selUbiArray.includes(item.ubicacion);
                     if(selFamArray.length > 0) match = match && selFamArray.includes(item.familia);
@@ -1186,6 +1198,28 @@
                     }
                     return match;
                 });
+
+                // Contar cuántos SKUs tienen más de 1 ubicación dentro de la selección actual
+                const skuCounts = {};
+                baseFiltered.forEach(item => {
+                    skuCounts[item.codigo] = (skuCounts[item.codigo] || 0) + 1;
+                });
+
+                const multiSkuCount = Object.values(skuCounts).filter(c => c > 1).length;
+                const multiBadge = document.getElementById('inv-multi-badge');
+                if (multiBadge) {
+                    if (multiSkuCount > 0) {
+                        multiBadge.textContent = `${multiSkuCount} SKU`;
+                        multiBadge.style.display = 'inline-block';
+                    } else {
+                        multiBadge.style.display = 'none';
+                    }
+                }
+
+                // Aplicar filtro de Solo +1 Ubicación si está activado
+                this.filtered = onlyMulti
+                    ? baseFiltered.filter(item => skuCounts[item.codigo] > 1)
+                    : baseFiltered;
 
                 // Actualizar etiqueta superior de bodegas activas
                 let bodegaLabel = '-';
@@ -1205,7 +1239,17 @@
                 document.getElementById('inv-send-count').textContent = this.filtered.length;
                 sendBtn.disabled = this.filtered.length === 0;
                 
-                this.doSort();
+                if (this.sortCol) {
+                    this.doSort();
+                } else if (onlyMulti) {
+                    // Agrupar productos repetidos juntos por código, bodega y ubicación
+                    this.filtered.sort((a, b) =>
+                        a.codigo.localeCompare(b.codigo, undefined, { numeric: true }) ||
+                        a.bodega.localeCompare(b.bodega, undefined, { numeric: true }) ||
+                        a.ubicacion.localeCompare(b.ubicacion, undefined, { numeric: true })
+                    );
+                }
+
                 this.currentPage = 1;
                 this.render();
                 this.updateDiff();
@@ -1379,9 +1423,12 @@
             render() {
                 const tbody = document.getElementById('inv-tbody');
                 if(this.filtered.length === 0) {
-                    const msg = this.getSelectedBodegas().length === 0 && GlobalApp.data.length > 0
-                        ? 'Seleccione al menos una bodega en el filtro.'
-                        : 'Sin datos con los filtros actuales.';
+                    let msg = 'Sin datos con los filtros actuales.';
+                    if (this.getSelectedBodegas().length === 0 && GlobalApp.data.length > 0) {
+                        msg = 'Seleccione al menos una bodega en el filtro.';
+                    } else if (document.getElementById('inv-only-multi').checked && GlobalApp.data.length > 0) {
+                        msg = 'No se encontraron productos con más de 1 ubicación en la selección actual.';
+                    }
                     tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state"><i class="fa-solid fa-folder-open"></i><p>${msg}</p></div></td></tr>`;
                     document.getElementById('inv-page-info').textContent = `Página 1 de 1`;
                     document.getElementById('inv-btn-prev').disabled = true;
@@ -2207,6 +2254,7 @@
         // Listeners Inventario
         document.getElementById('inv-search').addEventListener('input', () => InvApp.applyFilters());
         document.getElementById('inv-hide-zero').addEventListener('change', () => InvApp.applyFilters());
+        document.getElementById('inv-only-multi').addEventListener('change', () => InvApp.applyFilters());
         document.getElementById('inv-print-ubica').addEventListener('change', () => InvApp.applyFilters());
         document.getElementById('inv-btn-pdf').addEventListener('click', () => InvApp.exportPDF());
 
