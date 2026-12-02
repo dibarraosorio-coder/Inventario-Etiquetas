@@ -15,7 +15,7 @@
     
     <style>
         /* ==============================================================
-           1. ARQUITECTURA BASE Y SISTEMA MULTI-TEMA (9 PALETAS)
+           1. ARQUITECTURA BASE Y SISTEMA MULTI-TEMA (12 PALETAS)
            ============================================================== */
         :root {
             --font-main: 'Nunito', -apple-system, sans-serif;
@@ -24,86 +24,103 @@
             --radius-lg: 12px;
         }
 
-        /* 1. AZUL PASTEL (Tema actual) */
+        /* --- BASE --- */
+        /* 1. AZUL PASTEL */
         body[data-theme="pastel-blue"] {
-            --bg: #F0F7FA;              
-            --surface: #FFFFFF;         
-            --surface2: #E1EFF6;        
-            --border: #C4DFED;          
-            --border-light: #DDF0F9;    
-            --text: #2C3E50;            
-            --text-muted: #5C738A;      
-            --text-tertiary: #85A0B7;   
-            --accent: #5CA4D3;          
-            --accent-hover: #4A8CBA;    
-            --accent-glow: rgba(92, 164, 211, 0.2);
-            --sys-green: #34d399;
-            --sys-yellow: #fbbf24;
-            --sys-red: #f87171;
-        }
-
-        /* 2. CORPORATE BLUE */
-        body[data-theme="corporate"] {
-            --bg: #0b1120; --surface: #151e32; --surface2: #1e293b; --border: #334155; --border-light: rgba(51, 65, 85, 0.5);
-            --text: #f8fafc; --text-muted: #94a3b8; --text-tertiary: #64748b;
-            --accent: #38bdf8; --accent-hover: #0284c7; --accent-glow: rgba(56, 189, 248, 0.15);
+            --bg: #F0F7FA; --surface: #FFFFFF; --surface2: #E1EFF6; --border: #C4DFED; --border-light: #DDF0F9;
+            --text: #2C3E50; --text-muted: #5C738A; --text-tertiary: #85A0B7;
+            --accent: #5CA4D3; --accent-hover: #4A8CBA; --accent-glow: rgba(92, 164, 211, 0.2); --on-accent: #FFFFFF;
             --sys-green: #34d399; --sys-yellow: #fbbf24; --sys-red: #f87171;
         }
 
-        /* 3. ESCALA DE GRISES */
-        body[data-theme="grayscale"] {
-            --bg: #f8f9fa; --surface: #ffffff; --surface2: #f1f3f5; --border: #dee2e6; --border-light: rgba(222, 226, 230, 0.5);
-            --text: #212529; --text-muted: #495057; --text-tertiary: #868e96;
-            --accent: #343a40; --accent-hover: #212529; --accent-glow: rgba(52, 58, 64, 0.15);
-            --sys-green: #2b8a3e; --sys-yellow: #f59f00; --sys-red: #c92a2a;
-        }
-
-        /* 4. TRICOLOR (Azul, Rojo y Blanco) */
-        body[data-theme="tricolor"] {
-            --bg: #f4f6f9; --surface: #ffffff; --surface2: #e9ecef; --border: #dee2e6; --border-light: rgba(222, 226, 230, 0.5);
-            --text: #212529; --text-muted: #6c757d; --text-tertiary: #adb5bd;
-            --accent: #3b82f6; --accent-hover: #2563eb; --accent-glow: rgba(59, 130, 246, 0.2);
-            --sys-green: #10b981; --sys-yellow: #f59e0b; --sys-red: #ef4444;
-        }
-
-        /* 5. ROSADO PASTEL */
-        body[data-theme="pastel-pink"] {
-            --bg: #fdf8f9; --surface: #ffffff; --surface2: #fceef1; --border: #f8d7da; --border-light: rgba(248, 215, 218, 0.5);
-            --text: #4a3b3d; --text-muted: #857476; --text-tertiary: #b5a4a6;
-            --accent: #d97a8c; --accent-hover: #b56574; --accent-glow: rgba(217, 122, 140, 0.15);
-            --sys-green: #52b788; --sys-yellow: #e9c46a; --sys-red: #e56b6f;
-        }
-
-        /* 6. VERDE BOSQUE PAV (Proyecto EPP) */
-        body[data-theme="pav-forest"] {
-            --bg: #FDFBF7; --surface: #FFFFFF; --surface2: #E0EBE4; --border: #D3DDD7; --border-light: #E9EFEA;
-            --text: #1C231F; --text-muted: #6B7A70; --text-tertiary: #9AA89F;
-            --accent: #274E37; --accent-hover: #1A3826; --accent-glow: rgba(39, 78, 55, 0.2);
-            --sys-green: #208b59; --sys-yellow: #d97706; --sys-red: #dc2626;
-        }
-
-        /* 7. VERDE PASTEL (Proyecto EPP) */
+        /* 2. VERDE PASTEL */
         body[data-theme="pastel-green"] {
             --bg: #F2FBF5; --surface: #FFFFFF; --surface2: #E6F4EA; --border: #CDE2D4; --border-light: #E1EFE6;
             --text: #2D4035; --text-muted: #60796B; --text-tertiary: #8AA497;
-            --accent: #50A775; --accent-hover: #3D8C5F; --accent-glow: rgba(80, 167, 117, 0.2);
+            --accent: #50A775; --accent-hover: #3D8C5F; --accent-glow: rgba(80, 167, 117, 0.2); --on-accent: #FFFFFF;
             --sys-green: #10b981; --sys-yellow: #f59e0b; --sys-red: #ef4444;
         }
 
-        /* 8. TECNOLOGÍA FUTURISTA (Proyecto EPP - Inspiración Lusion) */
-        body[data-theme="futuristic"] {
-            --bg: #050505; --surface: #0a0a0a; --surface2: #141414; --border: #222222; --border-light: #1a1a1a;
-            --text: #e0e0e0; --text-muted: #888888; --text-tertiary: #555555;
-            --accent: #00ffcc; --accent-hover: #00ccaa; --accent-glow: rgba(0, 255, 204, 0.3);
-            --sys-green: #00ffaa; --sys-yellow: #ffee00; --sys-red: #ff0055;
+        /* --- PALETAS CLARAS INNOVADORAS --- */
+        /* 3. LAVANDA DIGITAL */
+        body[data-theme="lavender"] {
+            --bg: #F5F3FF; --surface: #FFFFFF; --surface2: #EDE9FE; --border: #DDD6FE; --border-light: #EFEAFF;
+            --text: #2E1065; --text-muted: #5E4A85; --text-tertiary: #8E7CB5;
+            --accent: #7C3AED; --accent-hover: #6D28D9; --accent-glow: rgba(124, 58, 237, 0.2); --on-accent: #FFFFFF;
+            --sys-green: #10b981; --sys-yellow: #f59e0b; --sys-red: #e11d48;
         }
 
-        /* 9. ALTO CONTRASTE / COLORBLIND (Proyecto EPP) */
-        body[data-theme="high-contrast"] {
-            --bg: #000000; --surface: #111111; --surface2: #222222; --border: #ffffff; --border-light: #888888;
-            --text: #ffffff; --text-muted: #dddddd; --text-tertiary: #bbbbbb;
-            --accent: #ffff00; --accent-hover: #cccc00; --accent-glow: rgba(255, 255, 0, 0.4);
-            --sys-green: #00ffff; --sys-yellow: #ffff00; --sys-red: #ff5555;
+        /* 4. TERRACOTA NÓRDICA */
+        body[data-theme="terracotta"] {
+            --bg: #FAF5F0; --surface: #FFFFFF; --surface2: #F3E7DD; --border: #E4CEBD; --border-light: #F1E4D8;
+            --text: #3A261E; --text-muted: #735345; --text-tertiary: #A28273;
+            --accent: #C85A32; --accent-hover: #A94724; --accent-glow: rgba(200, 90, 50, 0.2); --on-accent: #FFFFFF;
+            --sys-green: #2d8a68; --sys-yellow: #d97706; --sys-red: #dc2626;
+        }
+
+        /* 5. ARENA & COBALTO */
+        body[data-theme="sand-cobalt"] {
+            --bg: #F6F2EA; --surface: #FFFFFF; --surface2: #ECE6DA; --border: #D9CFC0; --border-light: #ECE5D9;
+            --text: #1F2430; --text-muted: #555E70; --text-tertiary: #8891A3;
+            --accent: #2447C5; --accent-hover: #1B369A; --accent-glow: rgba(36, 71, 197, 0.18); --on-accent: #FFFFFF;
+            --sys-green: #15803d; --sys-yellow: #d97706; --sys-red: #dc2626;
+        }
+
+        /* 6. DURAZNO & GRAFITO */
+        body[data-theme="peach-graphite"] {
+            --bg: #FFF6F0; --surface: #FFFFFF; --surface2: #FDEAE0; --border: #F6D2C1; --border-light: #FCE3D6;
+            --text: #2B2D42; --text-muted: #5C6078; --text-tertiary: #8D92A8;
+            --accent: #DF6449; --accent-hover: #C54E34; --accent-glow: rgba(223, 100, 73, 0.2); --on-accent: #FFFFFF;
+            --sys-green: #16a34a; --sys-yellow: #ea580c; --sys-red: #dc2626;
+        }
+
+        /* 7. MARFIL & BORGOÑA */
+        body[data-theme="ivory-burgundy"] {
+            --bg: #FBF9F6; --surface: #FFFFFF; --surface2: #F5ECEF; --border: #E5CFD6; --border-light: #F3E6EA;
+            --text: #2B1920; --text-muted: #6B4C57; --text-tertiary: #9E7F8A;
+            --accent: #9F1239; --accent-hover: #830E2E; --accent-glow: rgba(159, 18, 57, 0.18); --on-accent: #FFFFFF;
+            --sys-green: #15803d; --sys-yellow: #d97706; --sys-red: #dc2626;
+        }
+
+        /* --- PALETAS OSCURAS INNOVADORAS --- */
+        /* 8. OBSIDIANA & ÁMBAR */
+        body[data-theme="obsidian-amber"] {
+            --bg: #121214; --surface: #1C1C20; --surface2: #26262C; --border: #383842; --border-light: rgba(245, 158, 11, 0.16);
+            --text: #F4F4F5; --text-muted: #A1A1AA; --text-tertiary: #71717A;
+            --accent: #F59E0B; --accent-hover: #D97706; --accent-glow: rgba(245, 158, 11, 0.24); --on-accent: #121214;
+            --sys-green: #34d399; --sys-yellow: #fbbf24; --sys-red: #f87171;
+        }
+
+        /* 9. GRAFITO & TURQUESA */
+        body[data-theme="graphite-teal"] {
+            --bg: #0D1117; --surface: #161B22; --surface2: #21262D; --border: #30363D; --border-light: rgba(45, 212, 191, 0.15);
+            --text: #E6EDF3; --text-muted: #8B949E; --text-tertiary: #6E7681;
+            --accent: #2DD4BF; --accent-hover: #14B8A6; --accent-glow: rgba(45, 212, 191, 0.22); --on-accent: #0D1117;
+            --sys-green: #34d399; --sys-yellow: #fbbf24; --sys-red: #f87171;
+        }
+
+        /* 10. CIRUELA & ORO ROSA */
+        body[data-theme="plum-rosegold"] {
+            --bg: #16111B; --surface: #211929; --surface2: #2C2237; --border: #423352; --border-light: rgba(232, 121, 169, 0.16);
+            --text: #F5EEF8; --text-muted: #B6A2C4; --text-tertiary: #816D91;
+            --accent: #E879A9; --accent-hover: #DB5C94; --accent-glow: rgba(232, 121, 169, 0.24); --on-accent: #16111B;
+            --sys-green: #4ade80; --sys-yellow: #facc15; --sys-red: #fb7185;
+        }
+
+        /* 11. PINO NOCTURNO & COBRE */
+        body[data-theme="pine-copper"] {
+            --bg: #0E1614; --surface: #162320; --surface2: #1F302C; --border: #2F4741; --border-light: rgba(222, 139, 82, 0.16);
+            --text: #EDF5F2; --text-muted: #9CB5AE; --text-tertiary: #68827B;
+            --accent: #DE8B52; --accent-hover: #C9753B; --accent-glow: rgba(222, 139, 82, 0.24); --on-accent: #0E1614;
+            --sys-green: #34d399; --sys-yellow: #fbbf24; --sys-red: #f87171;
+        }
+
+        /* 12. ÍNDIGO TOKIO & CORAL */
+        body[data-theme="indigo-coral"] {
+            --bg: #111322; --surface: #1B1E34; --surface2: #252946; --border: #383E66; --border-light: rgba(255, 107, 107, 0.16);
+            --text: #EEF0FF; --text-muted: #A0A7CE; --text-tertiary: #6E76A3;
+            --accent: #FF6B6B; --accent-hover: #F25252; --accent-glow: rgba(255, 107, 107, 0.24); --on-accent: #111322;
+            --sys-green: #34d399; --sys-yellow: #fbbf24; --sys-red: #f87171;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -118,13 +135,18 @@
             flex-direction: column;
             overflow: hidden;
             -webkit-font-smoothing: antialiased;
-            transition: background 0.4s, color 0.4s;
+            transition: background 0.35s ease, color 0.35s ease;
         }
         
         ::-webkit-scrollbar { width: 8px; height: 8px; }
         ::-webkit-scrollbar-track { background: var(--surface); }
         ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; border: 2px solid var(--surface); }
         ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+        select option, select optgroup {
+            background-color: var(--surface);
+            color: var(--text);
+        }
 
         /* ==============================================================
            2. CABECERA Y ZONA DE CARGA UNIFICADA
@@ -138,8 +160,8 @@
             justify-content: space-between; 
             border-bottom: 2px solid var(--border); 
             z-index: 1000;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
-            transition: background 0.4s, border-color 0.4s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            transition: background 0.35s, border-color 0.35s;
         }
         
         .header h1 { font-size: 18px; font-weight: 800; color: var(--text); letter-spacing: -0.3px; display: flex; align-items: center;}
@@ -170,7 +192,7 @@
             font-size: 11px; font-weight: 700; cursor: pointer; transition: all 0.2s; 
             display: flex; align-items: center; gap: 6px; text-transform: uppercase; 
         }
-        .btn-clear-global:hover { background: var(--sys-red); color: white; }
+        .btn-clear-global:hover { background: var(--sys-red); color: #ffffff; }
 
         /* ==============================================================
            3. ESTILOS COMUNES (BOTONES, INPUTS, TABS)
@@ -187,11 +209,11 @@
             transition: all 0.2s; position: relative; display:flex; align-items:center; gap:8px;
         }
         .tab-btn:hover { color: var(--text); background: var(--surface2); }
-        .tab-btn.active { color: var(--surface); background: var(--accent); border-color: var(--accent); }
+        .tab-btn.active { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
 
         .tab-badge {
             background: var(--accent);
-            color: var(--surface);
+            color: var(--on-accent);
             font-size: 10px;
             font-weight: 800;
             padding: 1px 7px;
@@ -199,7 +221,7 @@
             line-height: 1.4;
         }
         .tab-btn.active .tab-badge {
-            background: var(--surface);
+            background: var(--on-accent);
             color: var(--accent);
         }
 
@@ -216,13 +238,24 @@
         .pl-select:disabled, .pl-input:disabled { background: var(--bg); color: var(--text-tertiary); cursor:not-allowed; }
 
         .btn-primary { 
-            background: var(--accent); color: var(--surface); border: none; padding: 0 15px; 
-            border-radius: var(--radius-sm); font-family: var(--font-main); font-weight: 700; 
+            background: var(--accent); color: var(--on-accent); border: none; padding: 0 15px; 
+            border-radius: var(--radius-sm); font-family: var(--font-main); font-weight: 800; 
             font-size: 11px; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; 
             gap: 6px; text-transform: uppercase; height: 34px; width: 100%; box-shadow: 0 4px 10px var(--accent-glow);
         }
         .btn-primary:hover:not(:disabled) { background: var(--accent-hover); transform: translateY(-1px); }
         .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; box-shadow:none;}
+
+        .btn-pdf-action {
+            background: var(--text);
+            color: var(--bg);
+            box-shadow: none;
+        }
+        .btn-pdf-action:hover:not(:disabled) {
+            background: var(--accent);
+            color: var(--on-accent);
+            box-shadow: 0 4px 12px var(--accent-glow);
+        }
 
         .btn-outline { 
             background: transparent; color: var(--accent); border: 1.5px solid var(--accent); 
@@ -230,11 +263,11 @@
             font-size: 11px; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; 
             gap: 6px; text-transform: uppercase; height: 34px; width: 100%;
         }
-        .btn-outline:hover:not(:disabled) { background: var(--accent); color: var(--surface); }
+        .btn-outline:hover:not(:disabled) { background: var(--accent); color: var(--on-accent); }
         .btn-outline:disabled { opacity: 0.45; cursor: not-allowed; }
 
         .btn-ghost-danger { background: transparent; color: var(--sys-red); border: 1px solid var(--sys-red); padding: 5px 10px; font-size: 10px; font-weight: 700; border-radius: 6px; cursor: pointer; transition: 0.2s; text-transform:uppercase;}
-        .btn-ghost-danger:hover { background: var(--sys-red); color: white; }
+        .btn-ghost-danger:hover { background: var(--sys-red); color: #ffffff; }
 
         /* ==============================================================
            4. MULTI-SELECTORES (FILTROS)
@@ -254,7 +287,7 @@
         .ms-header.disabled { background: var(--bg); cursor: not-allowed; color: var(--text-tertiary); }
         .ms-options {
             position: absolute; top: calc(100% + 4px); left: 0; right: 0; background: var(--surface);
-            border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: 0 10px 25px rgba(0,0,0,0.25);
             max-height: 220px; overflow-y: auto; z-index: 1000; display: none; flex-direction: column; padding: 8px; gap:2px;
         }
         .ms-options.show { display: flex; }
@@ -274,8 +307,8 @@
 
         .toggle-wrap { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: var(--surface); border-radius: var(--radius-sm); border: 1px solid var(--border); height: 34px; cursor: pointer; margin-bottom:12px;}
         .toggle-wrap label { font-size:11px; font-weight:800; color:var(--text); text-transform:uppercase; margin:0; cursor:pointer; display:flex; align-items:center; gap:4px;}
-        input[type="checkbox"].ios-switch { appearance: none; width: 34px; height: 18px; background: var(--border-light); border-radius: 20px; position: relative; cursor: pointer; outline: none; transition: background 0.3s; flex-shrink: 0; margin: 0; border: 1px solid var(--border);}
-        input[type="checkbox"].ios-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; background: #fff; border-radius: 50%; transition: transform 0.3s; box-shadow: 0 2px 4px rgba(0,0,0,0.2);}
+        input[type="checkbox"].ios-switch { appearance: none; width: 34px; height: 18px; background: var(--surface2); border-radius: 20px; position: relative; cursor: pointer; outline: none; transition: background 0.3s; flex-shrink: 0; margin: 0; border: 1px solid var(--border);}
+        input[type="checkbox"].ios-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; background: #fff; border-radius: 50%; transition: transform 0.3s; box-shadow: 0 2px 4px rgba(0,0,0,0.25);}
         input[type="checkbox"].ios-switch:checked { background: var(--accent); border-color: var(--accent);}
         input[type="checkbox"].ios-switch:checked::after { transform: translateX(16px); }
 
@@ -312,7 +345,7 @@
         }
         .lbl-filters-toggle:hover {
             background: var(--accent);
-            color: var(--surface);
+            color: var(--on-accent);
             border-color: var(--accent);
         }
         .lbl-filters-panel.collapsed { display: none; }
@@ -346,7 +379,7 @@
         
         /* Tablas Comunes */
         .table-wrap { flex: 1; overflow: auto; padding: 20px; }
-        table { width: 100%; border-collapse: collapse; text-align: left; background: var(--surface); border-radius: var(--radius-md); overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.02);}
+        table { width: 100%; border-collapse: collapse; text-align: left; background: var(--surface); border-radius: var(--radius-md); overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.04);}
         th { background: var(--surface2); color: var(--accent); font-weight: 800; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; padding: 12px 15px; position: sticky; top: 0; z-index: 10; border-bottom: 2px solid var(--border); cursor: pointer; user-select: none; transition: background 0.2s; white-space: nowrap;}
         th:hover { background: var(--border-light); }
         td { padding: 10px 15px; border-bottom: 1px solid var(--border-light); vertical-align: middle; color: var(--text); font-weight: 500; font-size: 12px;}
@@ -394,7 +427,7 @@
         .bridge-select { width: auto; height: 30px; font-size: 11px; font-weight: 700; padding: 0 8px; color: var(--text); background: var(--bg); }
         .btn-send-lbl {
             background: var(--accent);
-            color: var(--surface);
+            color: var(--on-accent);
             border: none;
             padding: 0 12px;
             height: 30px;
@@ -428,10 +461,10 @@
             font-size: 11px;
             transition: all 0.2s;
         }
-        .btn-row-lbl:hover { background: var(--accent); color: var(--surface); border-color: var(--accent); }
-        .btn-row-lbl.added { background: var(--sys-green); color: #fff; border-color: var(--sys-green); }
+        .btn-row-lbl:hover { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+        .btn-row-lbl.added { background: var(--sys-green); color: #121214; border-color: var(--sys-green); }
 
-        .input-fisico { width: 80px; padding: 6px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); text-align: center; font-weight: 700; background: var(--surface); color: var(--text); outline: none; transition: all 0.2s; font-family: monospace; font-size: 13px;}
+        .input-fisico { width: 80px; padding: 6px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); text-align: center; font-weight: 700; background: var(--bg); color: var(--text); outline: none; transition: all 0.2s; font-family: monospace; font-size: 13px;}
         .input-fisico:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
         
         .text-success { color: var(--sys-green); font-weight: 800;}
@@ -454,16 +487,16 @@
         .tabla-cola th { position: sticky; top: 0; z-index: 5; background: var(--surface2); padding: 8px; font-size: 9px; border-bottom: 1px solid var(--border); }
         .tabla-cola td { padding: 8px; font-size: 11px; }
         .cola-desc-text { font-size: 10px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; width: 100%; }
-        .input-tabla-cantidad { width: 58px; padding: 4px; font-size: 11px; font-weight: bold; text-align: center; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text);}
+        .input-tabla-cantidad { width: 58px; padding: 4px; font-size: 11px; font-weight: bold; text-align: center; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--text);}
         
         /* Contenedor de Impresión (Estilos para Hoja Física B/N) */
         .lbl-preview-area { flex: 1; overflow-y: auto; padding: 24px; background: var(--bg); display: flex; flex-direction: column; align-items: center; position: relative;}
         .sheet-wrapper { display: flex; flex-direction: column; align-items: center; gap: 30px; padding-bottom: 40px;}
-        .page { width: 210mm; height: 297mm; background: #fff; color: #000; box-shadow: 0 10px 40px rgba(0,0,0,0.08); border-radius: 8px; padding-top: 15.5mm; padding-bottom: 11.5mm; box-sizing: border-box; page-break-after: always; flex-shrink: 0; font-family: sans-serif;}
+        .page { width: 210mm; height: 297mm; background: #fff; color: #000; box-shadow: 0 10px 40px rgba(0,0,0,0.18); border-radius: 8px; padding-top: 15.5mm; padding-bottom: 11.5mm; box-sizing: border-box; page-break-after: always; flex-shrink: 0; font-family: sans-serif;}
         .label-grid { display: grid; grid-template-columns: repeat(3, 66mm); grid-template-rows: repeat(10, 1fr); column-gap: 6mm; row-gap: 0mm; height: 100%; justify-content: center; }
         
         .label-slot { width: 66mm; height: 100%; box-sizing: border-box; border: 1px dashed #d1d5db; position: relative; transition: background 0.2s; }
-        .label-slot.hovered-slot { background-color: rgba(92, 164, 211, 0.1); border: 2px dashed var(--accent); }
+        .label-slot.hovered-slot { background-color: rgba(92, 164, 211, 0.12); border: 2px dashed var(--accent); }
         
         .label-content { width: 100%; height: 100%; display: flex; flex-direction: row; align-items: center; box-sizing: border-box; padding: 1.5mm; background: #fff; cursor: grab; position: relative;}
         .label-content:active { cursor: grabbing; }
@@ -472,15 +505,15 @@
         /* Capa de acciones sobre la etiqueta en Hover */
         .label-actions {
             position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(240, 247, 250, 0.9); 
+            background: rgba(240, 247, 250, 0.92); 
             display: flex; justify-content: space-between; align-items: center;
             opacity: 0; transition: opacity 0.2s; z-index: 5; padding: 0 12px;
             border-radius: 4px; pointer-events: none; 
         }
         .label-content:hover .label-actions { opacity: 1; pointer-events: auto; }
-        .action-drag { cursor: grab; font-size: 1.4rem; color: var(--sys-green); padding: 5px;}
+        .action-drag { cursor: grab; font-size: 1.4rem; color: #16a34a; padding: 5px;}
         .action-drag:active { cursor: grabbing; }
-        .action-del { cursor: pointer; font-size: 1.4rem; color: var(--sys-red); transition: transform 0.2s; padding: 5px;}
+        .action-del { cursor: pointer; font-size: 1.4rem; color: #dc2626; transition: transform 0.2s; padding: 5px;}
         .action-del:hover { transform: scale(1.2); }
 
         /* AJUSTE DE TAMAÑOS: Izquierda 28% y Derecha 72% */
@@ -510,7 +543,7 @@
             border-left: 5px solid var(--accent);
             padding: 10px 16px;
             border-radius: var(--radius-md);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.22);
             font-size: 12px;
             font-weight: 700;
             z-index: 9999;
@@ -551,20 +584,25 @@
         <h1>Hub Logístico <span class="accent-dot">·</span> <span style="color: var(--text-muted); font-weight: 600;">Inventario y Etiquetas</span></h1>
         
         <div class="upload-zone-container">
-            <!-- SELECTOR MULTI-TEMA (9 Paletas) -->
-            <select id="theme-selector" class="pl-select" style="width: auto; height: 34px; font-weight: 700;" onchange="document.body.setAttribute('data-theme', this.value)">
-                <optgroup label="Diseños Actuales">
+            <!-- SELECTOR MULTI-TEMA (12 Paletas) -->
+            <select id="theme-selector" class="pl-select" style="width: auto; height: 34px; font-weight: 700;" onchange="GlobalApp.setTheme(this.value)">
+                <optgroup label="Base Pastel">
                     <option value="pastel-blue" selected>🟦 Azul Pastel</option>
-                    <option value="corporate">🌌 Corporate Blue</option>
-                    <option value="grayscale">⬛ Escala de Grises</option>
-                    <option value="tricolor">🔴 Azul, Rojo y Blanco</option>
-                    <option value="pastel-pink">🌸 Rosado Pastel</option>
-                </optgroup>
-                <optgroup label="Proyecto EPP Parque">
-                    <option value="pav-forest">🌲 Verde Bosque PAV</option>
                     <option value="pastel-green">🍵 Verde Pastel</option>
-                    <option value="futuristic">⚡ Tecnología Futurista</option>
-                    <option value="high-contrast">👁️ Alto Contraste (Accesibilidad)</option>
+                </optgroup>
+                <optgroup label="Claras Innovadoras">
+                    <option value="lavender">🪻 Lavanda Digital</option>
+                    <option value="terracotta">🏺 Terracota Nórdica</option>
+                    <option value="sand-cobalt">🏜️ Arena &amp; Cobalto</option>
+                    <option value="peach-graphite">🍑 Durazno &amp; Grafito</option>
+                    <option value="ivory-burgundy">🍷 Marfil &amp; Borgoña</option>
+                </optgroup>
+                <optgroup label="Oscuras Innovadoras">
+                    <option value="obsidian-amber">✨ Obsidiana &amp; Ámbar</option>
+                    <option value="graphite-teal">💠 Grafito &amp; Turquesa</option>
+                    <option value="plum-rosegold">🔮 Ciruela &amp; Oro Rosa</option>
+                    <option value="pine-copper">🌲 Pino Nocturno &amp; Cobre</option>
+                    <option value="indigo-coral">🌃 Índigo Tokio &amp; Coral</option>
                 </optgroup>
             </select>
 
@@ -677,7 +715,7 @@
 
                 <div style="flex:1; min-height: 10px;"></div>
 
-                <button class="btn-primary" id="inv-btn-pdf" disabled style="background:var(--text); color:white;">
+                <button class="btn-primary btn-pdf-action" id="inv-btn-pdf" disabled>
                     <i class="fa-solid fa-file-pdf"></i> Generar PDF
                 </button>
             </aside>
@@ -904,6 +942,28 @@
         const GlobalApp = {
             data: [], 
             toastTimer: null,
+            validThemes: [
+                'pastel-blue', 'pastel-green',
+                'lavender', 'terracotta', 'sand-cobalt', 'peach-graphite', 'ivory-burgundy',
+                'obsidian-amber', 'graphite-teal', 'plum-rosegold', 'pine-copper', 'indigo-coral'
+            ],
+
+            setTheme(theme) {
+                const chosen = this.validThemes.includes(theme) ? theme : 'pastel-blue';
+                document.body.setAttribute('data-theme', chosen);
+                const sel = document.getElementById('theme-selector');
+                if (sel) sel.value = chosen;
+                try { localStorage.setItem('hub_logistico_theme', chosen); } catch (e) {}
+            },
+
+            restoreTheme() {
+                try {
+                    const saved = localStorage.getItem('hub_logistico_theme');
+                    if (saved && this.validThemes.includes(saved)) {
+                        this.setTheme(saved);
+                    }
+                } catch (e) {}
+            },
             
             switchTab(tabId) {
                 document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
@@ -2039,7 +2099,7 @@
                 } else {
                     tbody.innerHTML = this.queue.map((item, i) => {
                         tEti += item.cantidad;
-                        const ocBadge = item.oc ? `<span style="background:var(--accent); color:var(--surface); padding:1px 4px; border-radius:3px; font-size:9px; font-weight:800; margin-left:4px;">OC ${GlobalApp.escapeHtml(item.oc)}</span>` : '';
+                        const ocBadge = item.oc ? `<span style="background:var(--accent); color:var(--on-accent); padding:1px 4px; border-radius:3px; font-size:9px; font-weight:800; margin-left:4px;">OC ${GlobalApp.escapeHtml(item.oc)}</span>` : '';
                         const locMeta = [item.bodega, item.ubicacion].filter(Boolean).join(' · ');
                         return `
                         <tr>
@@ -2303,8 +2363,9 @@
 
         // --- EVENT LISTENERS E INICIALIZACIÓN ---
         
-        // Cargar sesión si existe al iniciar
+        // Cargar tema y sesión si existen al iniciar
         document.addEventListener('DOMContentLoaded', () => {
+            GlobalApp.restoreTheme();
             GlobalApp.restoreSession();
         });
 
