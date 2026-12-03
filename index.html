@@ -15,19 +15,25 @@
     
     <style>
         /* ==============================================================
-           1. ARQUITECTURA BASE Y SISTEMA MULTI-TEMA (12 PALETAS)
+           1. ARQUITECTURA BASE Y SISTEMA MULTI-TEMA (16 PALETAS)
            ============================================================== */
         :root {
             --font-main: 'Nunito', -apple-system, sans-serif;
             --radius-sm: 6px;
             --radius-md: 8px;
             --radius-lg: 12px;
+            --glass-blur: 0px;
+            --card-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            --header-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            --input-shadow: none;
+            --row-hover: var(--surface2);
+            --solid-surface: var(--surface);
         }
 
-        /* --- BASE --- */
+        /* --- BASE PASTEL --- */
         /* 1. AZUL PASTEL */
         body[data-theme="pastel-blue"] {
-            --bg: #F0F7FA; --surface: #FFFFFF; --surface2: #E1EFF6; --border: #C4DFED; --border-light: #DDF0F9;
+            --bg: #F0F7FA; --surface: #FFFFFF; --solid-surface: #FFFFFF; --surface2: #E1EFF6; --border: #C4DFED; --border-light: #DDF0F9;
             --text: #2C3E50; --text-muted: #5C738A; --text-tertiary: #85A0B7;
             --accent: #5CA4D3; --accent-hover: #4A8CBA; --accent-glow: rgba(92, 164, 211, 0.2); --on-accent: #FFFFFF;
             --sys-green: #34d399; --sys-yellow: #fbbf24; --sys-red: #f87171;
@@ -35,92 +41,323 @@
 
         /* 2. VERDE PASTEL */
         body[data-theme="pastel-green"] {
-            --bg: #F2FBF5; --surface: #FFFFFF; --surface2: #E6F4EA; --border: #CDE2D4; --border-light: #E1EFE6;
+            --bg: #F2FBF5; --surface: #FFFFFF; --solid-surface: #FFFFFF; --surface2: #E6F4EA; --border: #CDE2D4; --border-light: #E1EFE6;
             --text: #2D4035; --text-muted: #60796B; --text-tertiary: #8AA497;
             --accent: #50A775; --accent-hover: #3D8C5F; --accent-glow: rgba(80, 167, 117, 0.2); --on-accent: #FFFFFF;
             --sys-green: #10b981; --sys-yellow: #f59e0b; --sys-red: #ef4444;
         }
 
-        /* --- PALETAS CLARAS INNOVADORAS --- */
-        /* 3. LAVANDA DIGITAL */
-        body[data-theme="lavender"] {
-            --bg: #F5F3FF; --surface: #FFFFFF; --surface2: #EDE9FE; --border: #DDD6FE; --border-light: #EFEAFF;
-            --text: #2E1065; --text-muted: #5E4A85; --text-tertiary: #8E7CB5;
-            --accent: #7C3AED; --accent-hover: #6D28D9; --accent-glow: rgba(124, 58, 237, 0.2); --on-accent: #FFFFFF;
-            --sys-green: #10b981; --sys-yellow: #f59e0b; --sys-red: #e11d48;
-        }
-
-        /* 4. TERRACOTA NÓRDICA */
-        body[data-theme="terracotta"] {
-            --bg: #FAF5F0; --surface: #FFFFFF; --surface2: #F3E7DD; --border: #E4CEBD; --border-light: #F1E4D8;
-            --text: #3A261E; --text-muted: #735345; --text-tertiary: #A28273;
-            --accent: #C85A32; --accent-hover: #A94724; --accent-glow: rgba(200, 90, 50, 0.2); --on-accent: #FFFFFF;
-            --sys-green: #2d8a68; --sys-yellow: #d97706; --sys-red: #dc2626;
-        }
-
-        /* 5. ARENA & COBALTO */
-        body[data-theme="sand-cobalt"] {
-            --bg: #F6F2EA; --surface: #FFFFFF; --surface2: #ECE6DA; --border: #D9CFC0; --border-light: #ECE5D9;
-            --text: #1F2430; --text-muted: #555E70; --text-tertiary: #8891A3;
-            --accent: #2447C5; --accent-hover: #1B369A; --accent-glow: rgba(36, 71, 197, 0.18); --on-accent: #FFFFFF;
-            --sys-green: #15803d; --sys-yellow: #d97706; --sys-red: #dc2626;
-        }
-
-        /* 6. DURAZNO & GRAFITO */
+        /* --- CLARAS CLÁSICAS --- */
+        /* 3. DURAZNO & GRAFITO */
         body[data-theme="peach-graphite"] {
-            --bg: #FFF6F0; --surface: #FFFFFF; --surface2: #FDEAE0; --border: #F6D2C1; --border-light: #FCE3D6;
+            --bg: #FFF6F0; --surface: #FFFFFF; --solid-surface: #FFFFFF; --surface2: #FDEAE0; --border: #F6D2C1; --border-light: #FCE3D6;
             --text: #2B2D42; --text-muted: #5C6078; --text-tertiary: #8D92A8;
             --accent: #DF6449; --accent-hover: #C54E34; --accent-glow: rgba(223, 100, 73, 0.2); --on-accent: #FFFFFF;
             --sys-green: #16a34a; --sys-yellow: #ea580c; --sys-red: #dc2626;
         }
 
-        /* 7. MARFIL & BORGOÑA */
-        body[data-theme="ivory-burgundy"] {
-            --bg: #FBF9F6; --surface: #FFFFFF; --surface2: #F5ECEF; --border: #E5CFD6; --border-light: #F3E6EA;
-            --text: #2B1920; --text-muted: #6B4C57; --text-tertiary: #9E7F8A;
-            --accent: #9F1239; --accent-hover: #830E2E; --accent-glow: rgba(159, 18, 57, 0.18); --on-accent: #FFFFFF;
-            --sys-green: #15803d; --sys-yellow: #d97706; --sys-red: #dc2626;
+        /* --- CLARAS CON TEXTURA, VIDRIO Y RELIEVE --- */
+        /* 4. CRISTAL ÁRTICO (Glassmorphism Apple) */
+        body[data-theme="arctic-glass"] {
+            --bg: #E8F2FF; --surface: rgba(255, 255, 255, 0.68); --solid-surface: #FFFFFF; --surface2: rgba(225, 239, 255, 0.72);
+            --border: rgba(255, 255, 255, 0.85); --border-light: rgba(148, 190, 235, 0.28);
+            --text: #0F172A; --text-muted: #475569; --text-tertiary: #7B8FA6;
+            --accent: #007AFF; --accent-hover: #0062CC; --accent-glow: rgba(0, 122, 255, 0.24); --on-accent: #FFFFFF;
+            --sys-green: #16a34a; --sys-yellow: #d97706; --sys-red: #ef4444;
+            --glass-blur: 16px;
+            --card-shadow: 0 12px 32px rgba(15, 60, 120, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            --header-shadow: 0 8px 24px rgba(15, 60, 120, 0.06), inset 0 -1px 0 rgba(255, 255, 255, 0.8);
+            --row-hover: rgba(0, 122, 255, 0.07);
+            background: radial-gradient(circle at 12% 18%, #D8ECFF 0%, transparent 45%),
+                        radial-gradient(circle at 86% 22%, #EDE8FF 0%, transparent 45%),
+                        radial-gradient(circle at 50% 90%, #DCF4FA 0%, transparent 50%),
+                        linear-gradient(135deg, #E6F2FF 0%, #F4F0FF 100%);
         }
 
-        /* --- PALETAS OSCURAS INNOVADORAS --- */
-        /* 8. OBSIDIANA & ÁMBAR */
+        /* 5. BLUEPRINT INDUSTRIAL (Micro-trama + sombras sólidas desplazadas) */
+        body[data-theme="blueprint-industrial"] {
+            --bg: #F7F8FA; --surface: #FFFFFF; --solid-surface: #FFFFFF; --surface2: #EEF1F6; --border: #1F2937; --border-light: #CBD5E1;
+            --text: #111827; --text-muted: #4B5563; --text-tertiary: #6B7280;
+            --accent: #FF5A1F; --accent-hover: #E04810; --accent-glow: rgba(255, 90, 31, 0.25); --on-accent: #FFFFFF;
+            --sys-green: #15803d; --sys-yellow: #d97706; --sys-red: #dc2626;
+            --card-shadow: 3px 3px 0 #1F2937;
+            --header-shadow: 0 3px 0 #1F2937;
+            --row-hover: #FFF3ED;
+            background-color: #F7F8FA;
+            background-image: radial-gradient(#B8C4D4 1.1px, transparent 1.1px);
+            background-size: 20px 20px;
+        }
+        body[data-theme="blueprint-industrial"] .btn-primary,
+        body[data-theme="blueprint-industrial"] .btn-outline,
+        body[data-theme="blueprint-industrial"] .btn-send-lbl {
+            border: 1.5px solid #1F2937;
+            box-shadow: 2.5px 2.5px 0 #1F2937;
+        }
+        body[data-theme="blueprint-industrial"] .btn-primary:active:not(:disabled),
+        body[data-theme="blueprint-industrial"] .btn-outline:active:not(:disabled),
+        body[data-theme="blueprint-industrial"] .btn-send-lbl:active:not(:disabled) {
+            transform: translate(2px, 2px);
+            box-shadow: 0.5px 0.5px 0 #1F2937;
+        }
+
+        /* 6. CERÁMICA MATE (Neumorfismo táctil) */
+        body[data-theme="matte-ceramic"] {
+            --bg: #ECEEF2; --surface: #ECEEF2; --solid-surface: #ECEEF2; --surface2: #E2E5EC; --border: #D5D9E2; --border-light: #DDE0E8;
+            --text: #27303F; --text-muted: #5C677A; --text-tertiary: #8490A3;
+            --accent: #0D9488; --accent-hover: #0F766E; --accent-glow: rgba(13, 148, 136, 0.2); --on-accent: #FFFFFF;
+            --sys-green: #15803d; --sys-yellow: #d97706; --sys-red: #dc2626;
+            --card-shadow: 6px 6px 14px #d1d5de, -6px -6px 14px #ffffff;
+            --header-shadow: 0 6px 14px #d4d8e2;
+            --input-shadow: inset 2px 2px 5px #d1d5de, inset -2px -2px 5px #ffffff;
+            --row-hover: #E3E7EE;
+        }
+        body[data-theme="matte-ceramic"] .drop-zone,
+        body[data-theme="matte-ceramic"] .toggle-wrap,
+        body[data-theme="matte-ceramic"] .btn-outline {
+            box-shadow: 3px 3px 7px #d1d5de, -3px -3px 7px #ffffff;
+            border-color: transparent;
+        }
+
+        /* 7. SOLSTICIO VIVO (Gradiente pastel animado + transparencia) */
+        body[data-theme="living-solstice"] {
+            --bg: #FFF4EC; --surface: rgba(255, 255, 255, 0.78); --solid-surface: #FFFFFF; --surface2: rgba(238, 240, 255, 0.78);
+            --border: rgba(99, 102, 241, 0.22); --border-light: rgba(99, 102, 241, 0.12);
+            --text: #1E1B4B; --text-muted: #524F7A; --text-tertiary: #8682AD;
+            --accent: #6366F1; --accent-hover: #4F46E5; --accent-glow: rgba(99, 102, 241, 0.24); --on-accent: #FFFFFF;
+            --sys-green: #10b981; --sys-yellow: #f59e0b; --sys-red: #e11d48;
+            --glass-blur: 12px;
+            --card-shadow: 0 10px 28px rgba(99, 102, 241, 0.08);
+            --row-hover: rgba(99, 102, 241, 0.07);
+            background: linear-gradient(-45deg, #FFF4EC, #F3ECFF, #EBF8FF, #FEF3F6);
+            background-size: 300% 300%;
+            animation: solsticeFlow 18s ease infinite;
+        }
+
+        /* 8. MATCHA & PAPEL WASHI (Grano artesanal + sombras flotantes cálidas) */
+        body[data-theme="matcha-washi"] {
+            --bg: #F4F3EE; --surface: rgba(255, 255, 255, 0.86); --solid-surface: #FFFFFF; --surface2: #EAE8DF; --border: #D8D4C5; --border-light: #E8E5DA;
+            --text: #2B3328; --text-muted: #616B5D; --text-tertiary: #8F998B;
+            --accent: #4A7C59; --accent-hover: #3A6447; --accent-glow: rgba(74, 124, 89, 0.2); --on-accent: #FFFFFF;
+            --sys-green: #2d8a68; --sys-yellow: #c58b2a; --sys-red: #c94a4a;
+            --card-shadow: 0 8px 24px rgba(82, 74, 54, 0.07);
+            --row-hover: #EFECE2;
+        }
+        body[data-theme="matcha-washi"]::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+        }
+        body[data-theme="matcha-washi"] .drop-zone:hover,
+        body[data-theme="matcha-washi"] table:hover {
+            box-shadow: 0 12px 30px rgba(74, 124, 89, 0.12);
+        }
+
+        /* --- OSCURAS CLÁSICAS --- */
+        /* 9. OBSIDIANA & ÁMBAR */
         body[data-theme="obsidian-amber"] {
-            --bg: #121214; --surface: #1C1C20; --surface2: #26262C; --border: #383842; --border-light: rgba(245, 158, 11, 0.16);
+            --bg: #121214; --surface: #1C1C20; --solid-surface: #1C1C20; --surface2: #26262C; --border: #383842; --border-light: rgba(245, 158, 11, 0.16);
             --text: #F4F4F5; --text-muted: #A1A1AA; --text-tertiary: #71717A;
             --accent: #F59E0B; --accent-hover: #D97706; --accent-glow: rgba(245, 158, 11, 0.24); --on-accent: #121214;
             --sys-green: #34d399; --sys-yellow: #fbbf24; --sys-red: #f87171;
         }
 
-        /* 9. GRAFITO & TURQUESA */
-        body[data-theme="graphite-teal"] {
-            --bg: #0D1117; --surface: #161B22; --surface2: #21262D; --border: #30363D; --border-light: rgba(45, 212, 191, 0.15);
-            --text: #E6EDF3; --text-muted: #8B949E; --text-tertiary: #6E7681;
-            --accent: #2DD4BF; --accent-hover: #14B8A6; --accent-glow: rgba(45, 212, 191, 0.22); --on-accent: #0D1117;
-            --sys-green: #34d399; --sys-yellow: #fbbf24; --sys-red: #f87171;
-        }
-
         /* 10. CIRUELA & ORO ROSA */
         body[data-theme="plum-rosegold"] {
-            --bg: #16111B; --surface: #211929; --surface2: #2C2237; --border: #423352; --border-light: rgba(232, 121, 169, 0.16);
+            --bg: #16111B; --surface: #211929; --solid-surface: #211929; --surface2: #2C2237; --border: #423352; --border-light: rgba(232, 121, 169, 0.16);
             --text: #F5EEF8; --text-muted: #B6A2C4; --text-tertiary: #816D91;
             --accent: #E879A9; --accent-hover: #DB5C94; --accent-glow: rgba(232, 121, 169, 0.24); --on-accent: #16111B;
             --sys-green: #4ade80; --sys-yellow: #facc15; --sys-red: #fb7185;
         }
 
-        /* 11. PINO NOCTURNO & COBRE */
-        body[data-theme="pine-copper"] {
-            --bg: #0E1614; --surface: #162320; --surface2: #1F302C; --border: #2F4741; --border-light: rgba(222, 139, 82, 0.16);
-            --text: #EDF5F2; --text-muted: #9CB5AE; --text-tertiary: #68827B;
-            --accent: #DE8B52; --accent-hover: #C9753B; --accent-glow: rgba(222, 139, 82, 0.24); --on-accent: #0E1614;
-            --sys-green: #34d399; --sys-yellow: #fbbf24; --sys-red: #f87171;
-        }
-
-        /* 12. ÍNDIGO TOKIO & CORAL */
+        /* 11. ÍNDIGO TOKIO & CORAL */
         body[data-theme="indigo-coral"] {
-            --bg: #111322; --surface: #1B1E34; --surface2: #252946; --border: #383E66; --border-light: rgba(255, 107, 107, 0.16);
+            --bg: #111322; --surface: #1B1E34; --solid-surface: #1B1E34; --surface2: #252946; --border: #383E66; --border-light: rgba(255, 107, 107, 0.16);
             --text: #EEF0FF; --text-muted: #A0A7CE; --text-tertiary: #6E76A3;
             --accent: #FF6B6B; --accent-hover: #F25252; --accent-glow: rgba(255, 107, 107, 0.24); --on-accent: #111322;
             --sys-green: #34d399; --sys-yellow: #fbbf24; --sys-red: #f87171;
+        }
+
+        /* --- OSCURAS ATMOSFÉRICAS Y DINÁMICAS --- */
+        /* 12. AURORA BOREAL (Dark Glass + halos animados) */
+        body[data-theme="aurora-boreal"] {
+            --bg: #070B14; --surface: rgba(15, 23, 42, 0.72); --solid-surface: #0F172A; --surface2: rgba(30, 41, 59, 0.74);
+            --border: rgba(148, 163, 184, 0.24); --border-light: rgba(56, 189, 248, 0.14);
+            --text: #F1F5F9; --text-muted: #94A3B8; --text-tertiary: #64748B;
+            --accent: #38BDF8; --accent-hover: #0EA5E9; --accent-glow: rgba(56, 189, 248, 0.28); --on-accent: #070B14;
+            --sys-green: #34d399; --sys-yellow: #fbbf24; --sys-red: #fb7185;
+            --glass-blur: 18px;
+            --card-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            --row-hover: rgba(56, 189, 248, 0.09);
+        }
+        body[data-theme="aurora-boreal"]::before,
+        body[data-theme="aurora-boreal"]::after {
+            content: '';
+            position: fixed;
+            width: 52vmax;
+            height: 52vmax;
+            border-radius: 50%;
+            filter: blur(85px);
+            opacity: 0.28;
+            pointer-events: none;
+            z-index: 0;
+        }
+        body[data-theme="aurora-boreal"]::before {
+            top: -18vmax; left: -12vmax;
+            background: radial-gradient(circle, #10B981 0%, transparent 70%);
+            animation: auroraDriftA 22s ease-in-out infinite alternate;
+        }
+        body[data-theme="aurora-boreal"]::after {
+            bottom: -18vmax; right: -10vmax;
+            background: radial-gradient(circle, #8B5CF6 0%, transparent 70%);
+            animation: auroraDriftB 26s ease-in-out infinite alternate;
+        }
+
+        /* 13. FIBRA DE CARBONO & LIMA (Textura tejida + resplandor en hover/focus) */
+        body[data-theme="carbon-lime"] {
+            --bg: #0E1012; --surface: #171A1E; --solid-surface: #171A1E; --surface2: #20242A; --border: #2D333B; --border-light: rgba(163, 230, 53, 0.14);
+            --text: #F3F4F6; --text-muted: #9CA3AF; --text-tertiary: #6B7280;
+            --accent: #A3E635; --accent-hover: #84CC16; --accent-glow: rgba(163, 230, 53, 0.35); --on-accent: #0E1012;
+            --sys-green: #4ade80; --sys-yellow: #facc15; --sys-red: #f87171;
+            --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+            --row-hover: rgba(163, 230, 53, 0.08);
+            background-color: #0E1012;
+            background-image:
+                repeating-linear-gradient(45deg, rgba(255,255,255,0.025) 0, rgba(255,255,255,0.025) 2px, transparent 2px, transparent 6px),
+                repeating-linear-gradient(-45deg, rgba(0,0,0,0.35) 0, rgba(0,0,0,0.35) 2px, transparent 2px, transparent 6px);
+        }
+        body[data-theme="carbon-lime"] .btn-primary:hover:not(:disabled),
+        body[data-theme="carbon-lime"] .btn-outline:hover:not(:disabled),
+        body[data-theme="carbon-lime"] .btn-send-lbl:hover:not(:disabled),
+        body[data-theme="carbon-lime"] .drop-zone:hover {
+            box-shadow: 0 0 18px rgba(163, 230, 53, 0.45);
+        }
+
+        /* 14. CYBER-VIDRIO HOLOGRÁFICO (Vidrio oscuro + bordes iridiscentes animados) */
+        body[data-theme="cyber-holo"] {
+            --bg: #0B0A16; --surface: rgba(22, 20, 42, 0.78); --solid-surface: #16142A; --surface2: rgba(36, 32, 68, 0.8);
+            --border: rgba(34, 211, 238, 0.28); --border-light: rgba(232, 121, 249, 0.16);
+            --text: #F4F3FF; --text-muted: #A9A6CF; --text-tertiary: #736FA1;
+            --accent: #22D3EE; --accent-hover: #06B6D4; --accent-glow: rgba(232, 121, 249, 0.32); --on-accent: #0B0A16;
+            --sys-green: #34d399; --sys-yellow: #fbbf24; --sys-red: #fb7185;
+            --glass-blur: 14px;
+            --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(232, 121, 249, 0.15);
+            --row-hover: rgba(232, 121, 249, 0.09);
+            background: radial-gradient(circle at 18% 82%, rgba(34, 211, 238, 0.14) 0%, transparent 45%),
+                        radial-gradient(circle at 82% 15%, rgba(232, 121, 249, 0.15) 0%, transparent 45%),
+                        #0B0A16;
+        }
+        body[data-theme="cyber-holo"] .btn-primary,
+        body[data-theme="cyber-holo"] .btn-send-lbl,
+        body[data-theme="cyber-holo"] .tab-btn.active {
+            background: linear-gradient(120deg, #22D3EE, #818CF8, #E879F9, #22D3EE);
+            background-size: 260% 260%;
+            animation: holoShift 6s linear infinite;
+            color: #0B0A16;
+            border-color: transparent;
+        }
+        body[data-theme="cyber-holo"] .pl-input:focus,
+        body[data-theme="cyber-holo"] .pl-select:focus,
+        body[data-theme="cyber-holo"] .input-fisico:focus {
+            border-color: #E879F9;
+            box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.35), 0 0 16px rgba(232, 121, 249, 0.3);
+        }
+
+        /* 15. RADAR LOGÍSTICO (Grilla técnica 24px + línea superior luminosa + pulso) */
+        body[data-theme="logistics-radar"] {
+            --bg: #090F1A; --surface: #10192B; --solid-surface: #10192B; --surface2: #16233B; --border: #23385B; --border-light: rgba(59, 130, 246, 0.18);
+            --text: #E6F0FF; --text-muted: #8CA5C9; --text-tertiary: #5C779E;
+            --accent: #06B6D4; --accent-hover: #3B82F6; --accent-glow: rgba(6, 182, 212, 0.28); --on-accent: #06121E;
+            --sys-green: #22c55e; --sys-yellow: #eab308; --sys-red: #f43f5e;
+            --card-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+            --row-hover: rgba(6, 182, 212, 0.1);
+            background-color: #090F1A;
+            background-image:
+                linear-gradient(rgba(59, 130, 246, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        body[data-theme="logistics-radar"] .header,
+        body[data-theme="logistics-radar"] table {
+            border-top: 2px solid #06B6D4;
+            box-shadow: 0 -2px 14px rgba(6, 182, 212, 0.22), 0 10px 26px rgba(0, 0, 0, 0.45);
+        }
+        body[data-theme="logistics-radar"] .tag,
+        body[data-theme="logistics-radar"] .tab-badge {
+            animation: radarPulse 2.8s ease-in-out infinite;
+        }
+
+        /* 16. VOLCÁN & BRASAS (Textura mineral + sombras cobrizas + destello shimmer) */
+        body[data-theme="volcano-embers"] {
+            --bg: #110D0C; --surface: #1C1614; --solid-surface: #1C1614; --surface2: #281F1C; --border: #3E2D28; --border-light: rgba(249, 115, 22, 0.18);
+            --text: #FAF2EE; --text-muted: #B89F95; --text-tertiary: #856C63;
+            --accent: #F97316; --accent-hover: #EA580C; --accent-glow: rgba(249, 115, 22, 0.3); --on-accent: #140B07;
+            --sys-green: #34d399; --sys-yellow: #fbbf24; --sys-red: #f87171;
+            --card-shadow: 0 10px 28px rgba(249, 115, 22, 0.08), 0 6px 18px rgba(0, 0, 0, 0.55);
+            --row-hover: rgba(249, 115, 22, 0.1);
+            background: radial-gradient(circle at 85% 90%, rgba(249, 115, 22, 0.12) 0%, transparent 45%), #110D0C;
+        }
+        body[data-theme="volcano-embers"]::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+        }
+        body[data-theme="volcano-embers"] .btn-primary,
+        body[data-theme="volcano-embers"] .btn-send-lbl {
+            position: relative;
+            overflow: hidden;
+        }
+        body[data-theme="volcano-embers"] .btn-primary::after,
+        body[data-theme="volcano-embers"] .btn-send-lbl::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+            transform: skewX(-25deg);
+            transition: left 0.55s ease;
+            pointer-events: none;
+        }
+        body[data-theme="volcano-embers"] .btn-primary:hover::after,
+        body[data-theme="volcano-embers"] .btn-send-lbl:hover::after {
+            left: 140%;
+        }
+
+        /* Animaciones de temas */
+        @keyframes solsticeFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes auroraDriftA {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(12vw, 8vh) scale(1.12); }
+        }
+        @keyframes auroraDriftB {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-10vw, -8vh) scale(1.1); }
+        }
+        @keyframes holoShift {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 260% 50%; }
+        }
+        @keyframes radarPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.35); }
+            50% { box-shadow: 0 0 0 5px rgba(6, 182, 212, 0); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            body, body::before, body::after, .btn-primary, .btn-send-lbl, .tab-btn, .tag, .tab-badge {
+                animation: none !important;
+                transition: none !important;
+            }
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -135,16 +372,16 @@
             flex-direction: column;
             overflow: hidden;
             -webkit-font-smoothing: antialiased;
-            transition: background 0.35s ease, color 0.35s ease;
+            transition: background-color 0.35s ease, color 0.35s ease;
         }
         
         ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: var(--surface); }
-        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; border: 2px solid var(--surface); }
+        ::-webkit-scrollbar-track { background: var(--solid-surface); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; border: 2px solid var(--solid-surface); }
         ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
         select option, select optgroup {
-            background-color: var(--surface);
+            background-color: var(--solid-surface);
             color: var(--text);
         }
 
@@ -152,15 +389,18 @@
            2. CABECERA Y ZONA DE CARGA UNIFICADA
            ============================================================== */
         .header { 
+            position: relative;
             flex-shrink: 0;
             background: var(--surface); 
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
             padding: 10px 24px; 
             display: flex; 
             align-items: center; 
             justify-content: space-between; 
             border-bottom: 2px solid var(--border); 
             z-index: 1000;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            box-shadow: var(--header-shadow);
             transition: background 0.35s, border-color 0.35s;
         }
         
@@ -170,7 +410,7 @@
         .upload-zone-container { display: flex; gap: 12px; align-items: center; }
         
         .drop-zone {
-            background: var(--bg);
+            background: var(--surface2);
             border: 1.5px dashed var(--accent);
             border-radius: var(--radius-md);
             padding: 6px 14px;
@@ -180,7 +420,7 @@
             cursor: pointer;
             transition: all 0.2s ease;
         }
-        .drop-zone:hover, .drop-zone.dragover { background: var(--surface2); transform: scale(1.02); }
+        .drop-zone:hover, .drop-zone.dragover { background: var(--surface); transform: scale(1.02); }
         .drop-zone i { font-size: 1.3rem; color: var(--accent); }
         .drop-zone p { font-size: 11px; color: var(--text-muted); line-height: 1.2; margin-top:2px;}
         .drop-zone strong { color: var(--text); font-size: 11px;}
@@ -198,17 +438,21 @@
            3. ESTILOS COMUNES (BOTONES, INPUTS, TABS)
            ============================================================== */
         .tabs-container { 
+            position: relative;
             flex-shrink: 0; display: flex; gap: 6px; padding: 10px 24px 0; 
-            background: var(--surface); border-bottom: 1px solid var(--border); z-index: 90;
+            background: var(--surface);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border-bottom: 1px solid var(--border); z-index: 90;
         }
         
         .tab-btn { 
-            background: var(--bg); color: var(--text-muted); border: 1px solid var(--border); 
+            background: var(--surface2); color: var(--text-muted); border: 1px solid var(--border); 
             border-bottom: none; padding: 9px 18px; border-radius: var(--radius-md) var(--radius-md) 0 0; 
             cursor: pointer; font-family: var(--font-main); font-weight: 700; font-size: 13px; 
             transition: all 0.2s; position: relative; display:flex; align-items:center; gap:8px;
         }
-        .tab-btn:hover { color: var(--text); background: var(--surface2); }
+        .tab-btn:hover { color: var(--text); background: var(--surface); }
         .tab-btn.active { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
 
         .tab-badge {
@@ -225,7 +469,7 @@
             color: var(--accent);
         }
 
-        .tab-content { flex: 1; display: none; overflow: hidden; background: var(--bg); }
+        .tab-content { position: relative; z-index: 1; flex: 1; display: none; overflow: hidden; background: transparent; }
         .tab-content.active { display: flex; animation: fadeIn 0.3s ease; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -233,9 +477,10 @@
             background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); 
             padding: 0 10px; height: 34px; font-family: var(--font-main); font-size: 12px; 
             color: var(--text); font-weight: 500; outline: none; transition: all 0.2s; width: 100%; box-sizing: border-box;
+            box-shadow: var(--input-shadow);
         }
         .pl-select:focus, .pl-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
-        .pl-select:disabled, .pl-input:disabled { background: var(--bg); color: var(--text-tertiary); cursor:not-allowed; }
+        .pl-select:disabled, .pl-input:disabled { background: var(--surface2); opacity: 0.65; color: var(--text-tertiary); cursor:not-allowed; }
 
         .btn-primary { 
             background: var(--accent); color: var(--on-accent); border: none; padding: 0 15px; 
@@ -248,7 +493,7 @@
 
         .btn-pdf-action {
             background: var(--text);
-            color: var(--bg);
+            color: var(--solid-surface);
             box-shadow: none;
         }
         .btn-pdf-action:hover:not(:disabled) {
@@ -281,13 +526,14 @@
             background: var(--surface); cursor: pointer; font-size: 12px; color: var(--text); font-weight:500;
             display: flex; justify-content: space-between; align-items: center; transition: all 0.2s;
             white-space: nowrap; overflow: hidden; text-overflow: ellipsis; gap: 8px;
+            box-shadow: var(--input-shadow);
         }
         .ms-header span.ms-title { overflow: hidden; text-overflow: ellipsis; }
         .ms-header:hover:not(.disabled) { border-color: var(--accent); }
-        .ms-header.disabled { background: var(--bg); cursor: not-allowed; color: var(--text-tertiary); }
+        .ms-header.disabled { background: var(--surface2); opacity: 0.65; cursor: not-allowed; color: var(--text-tertiary); }
         .ms-options {
-            position: absolute; top: calc(100% + 4px); left: 0; right: 0; background: var(--surface);
-            border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            position: absolute; top: calc(100% + 4px); left: 0; right: 0; background: var(--solid-surface);
+            border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: 0 12px 28px rgba(0,0,0,0.28);
             max-height: 220px; overflow-y: auto; z-index: 1000; display: none; flex-direction: column; padding: 8px; gap:2px;
         }
         .ms-options.show { display: flex; }
@@ -317,7 +563,14 @@
            ============================================================== */
         .app-layout { display: flex; flex: 1; width: 100%; overflow: hidden; }
         
-        .sidebar { flex: 0 0 320px; background: var(--surface); padding: 18px; border-right: 1px solid var(--border); display: flex; flex-direction: column; overflow-y: auto; }
+        .sidebar {
+            flex: 0 0 320px; background: var(--surface);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            padding: 18px; border-right: 1px solid var(--border);
+            display: flex; flex-direction: column; overflow-y: auto;
+            box-shadow: var(--card-shadow);
+        }
         .sidebar > * { flex-shrink: 0; }
 
         /* Sidebar Etiquetas adaptable a pantallas de notebook y escritorio */
@@ -370,20 +623,28 @@
             margin-top: 10px;
             position: sticky;
             bottom: 0;
-            background: var(--surface);
+            background: var(--solid-surface);
             border-top: 1px solid var(--border-light);
             z-index: 20;
         }
 
-        .main-area { flex: 1; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); }
+        .main-area { flex: 1; display: flex; flex-direction: column; overflow: hidden; background: transparent; }
         
         /* Tablas Comunes */
         .table-wrap { flex: 1; overflow: auto; padding: 20px; }
-        table { width: 100%; border-collapse: collapse; text-align: left; background: var(--surface); border-radius: var(--radius-md); overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.04);}
+        table {
+            width: 100%; border-collapse: collapse; text-align: left;
+            background: var(--surface);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border-radius: var(--radius-md); overflow: hidden;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border);
+        }
         th { background: var(--surface2); color: var(--accent); font-weight: 800; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; padding: 12px 15px; position: sticky; top: 0; z-index: 10; border-bottom: 2px solid var(--border); cursor: pointer; user-select: none; transition: background 0.2s; white-space: nowrap;}
         th:hover { background: var(--border-light); }
         td { padding: 10px 15px; border-bottom: 1px solid var(--border-light); vertical-align: middle; color: var(--text); font-weight: 500; font-size: 12px;}
-        tr:hover td { background: var(--bg); }
+        tr:hover td { background: var(--row-hover); }
 
         .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 40px; color: var(--text-tertiary); text-align: center; }
         .empty-state i { font-size: 3rem; margin-bottom: 1rem; opacity: 0.6; color: var(--accent); }
@@ -391,7 +652,12 @@
         /* ==============================================================
            6. COMPONENTES ESPECÍFICOS: INVENTARIO
            ============================================================== */
-        .metrics-bar { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; border-bottom: 1px solid var(--border); background: var(--surface); gap: 12px; flex-wrap: wrap; }
+        .metrics-bar {
+            display: flex; justify-content: space-between; align-items: center; padding: 12px 24px;
+            border-bottom: 1px solid var(--border); background: var(--surface);
+            backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur));
+            gap: 12px; flex-wrap: wrap;
+        }
         .tag { background: var(--surface2); color: var(--accent); padding: 4px 10px; border-radius: 12px; font-weight: 800; border: 1px solid var(--border); font-size: 11px; display: inline-block; }
         .badge-bodega-cell { background: var(--surface2); color: var(--text); padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; border: 1px solid var(--border); white-space: nowrap; display: inline-block; }
         .badge-multi-sku { background: var(--accent-glow); color: var(--accent); padding: 1px 6px; border-radius: 10px; font-size: 9px; font-weight: 800; margin-left: 6px; border: 1px solid var(--border); vertical-align: middle; text-transform: none; }
@@ -424,7 +690,7 @@
         }
         
         .bridge-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .bridge-select { width: auto; height: 30px; font-size: 11px; font-weight: 700; padding: 0 8px; color: var(--text); background: var(--bg); }
+        .bridge-select { width: auto; height: 30px; font-size: 11px; font-weight: 700; padding: 0 8px; color: var(--text); background: var(--surface2); }
         .btn-send-lbl {
             background: var(--accent);
             color: var(--on-accent);
@@ -464,20 +730,25 @@
         .btn-row-lbl:hover { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
         .btn-row-lbl.added { background: var(--sys-green); color: #121214; border-color: var(--sys-green); }
 
-        .input-fisico { width: 80px; padding: 6px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); text-align: center; font-weight: 700; background: var(--bg); color: var(--text); outline: none; transition: all 0.2s; font-family: monospace; font-size: 13px;}
+        .input-fisico { width: 80px; padding: 6px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); text-align: center; font-weight: 700; background: var(--surface2); color: var(--text); outline: none; transition: all 0.2s; font-family: monospace; font-size: 13px; box-shadow: var(--input-shadow); }
         .input-fisico:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
         
         .text-success { color: var(--sys-green); font-weight: 800;}
         .text-danger { color: var(--sys-red); font-weight: 800;}
         .text-neutral { color: var(--text-tertiary); }
 
-        .pagination { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; border-top: 1px solid var(--border); background: var(--surface); flex-shrink: 0;}
+        .pagination {
+            display: flex; justify-content: space-between; align-items: center; padding: 12px 24px;
+            border-top: 1px solid var(--border); background: var(--surface);
+            backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur));
+            flex-shrink: 0;
+        }
         .page-info { font-size: 12px; font-weight: 700; color: var(--text-muted); }
 
         /* ==============================================================
            7. COMPONENTES ESPECÍFICOS: ETIQUETAS
            ============================================================== */
-        .badge-stock { background: var(--bg); color: var(--text); padding: 3px 8px; border-radius: var(--radius-sm); font-size: 10px; font-weight: 800; border: 1px solid var(--border);}
+        .badge-stock { background: var(--surface2); color: var(--text); padding: 3px 8px; border-radius: var(--radius-sm); font-size: 10px; font-weight: 800; border: 1px solid var(--border);}
         .badge-bod-mini { background: var(--surface2); color: var(--accent); padding: 2px 6px; border-radius: var(--radius-sm); font-size: 10px; font-weight: 800; border: 1px solid var(--border); margin-right: 4px; }
         
         .fila-inputs { display: flex; gap: 8px; margin-bottom: 8px; }
@@ -487,10 +758,10 @@
         .tabla-cola th { position: sticky; top: 0; z-index: 5; background: var(--surface2); padding: 8px; font-size: 9px; border-bottom: 1px solid var(--border); }
         .tabla-cola td { padding: 8px; font-size: 11px; }
         .cola-desc-text { font-size: 10px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; width: 100%; }
-        .input-tabla-cantidad { width: 58px; padding: 4px; font-size: 11px; font-weight: bold; text-align: center; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--text);}
+        .input-tabla-cantidad { width: 58px; padding: 4px; font-size: 11px; font-weight: bold; text-align: center; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface2); color: var(--text); box-shadow: var(--input-shadow); }
         
         /* Contenedor de Impresión (Estilos para Hoja Física B/N) */
-        .lbl-preview-area { flex: 1; overflow-y: auto; padding: 24px; background: var(--bg); display: flex; flex-direction: column; align-items: center; position: relative;}
+        .lbl-preview-area { flex: 1; overflow-y: auto; padding: 24px; background: transparent; display: flex; flex-direction: column; align-items: center; position: relative;}
         .sheet-wrapper { display: flex; flex-direction: column; align-items: center; gap: 30px; padding-bottom: 40px;}
         .page { width: 210mm; height: 297mm; background: #fff; color: #000; box-shadow: 0 10px 40px rgba(0,0,0,0.18); border-radius: 8px; padding-top: 15.5mm; padding-bottom: 11.5mm; box-sizing: border-box; page-break-after: always; flex-shrink: 0; font-family: sans-serif;}
         .label-grid { display: grid; grid-template-columns: repeat(3, 66mm); grid-template-rows: repeat(10, 1fr); column-gap: 6mm; row-gap: 0mm; height: 100%; justify-content: center; }
@@ -537,7 +808,7 @@
             position: fixed;
             bottom: 22px;
             right: 24px;
-            background: var(--surface);
+            background: var(--solid-surface);
             color: var(--text);
             border: 1.5px solid var(--accent);
             border-left: 5px solid var(--accent);
@@ -561,7 +832,13 @@
            8. CSS DE IMPRESIÓN 
            ============================================================== */
         @media print {
-            body { background: #ffffff !important; color: #000000 !important; }
+            body {
+                background: #ffffff !important;
+                background-image: none !important;
+                color: #000000 !important;
+                animation: none !important;
+            }
+            body::before, body::after { display: none !important; }
             .header, .tabs-container, .toast-notif { display: none !important; }
             #tab-inv { display: none !important; }
             #tab-lbl { display: block !important; }
@@ -584,25 +861,33 @@
         <h1>Hub Logístico <span class="accent-dot">·</span> <span style="color: var(--text-muted); font-weight: 600;">Inventario y Etiquetas</span></h1>
         
         <div class="upload-zone-container">
-            <!-- SELECTOR MULTI-TEMA (12 Paletas) -->
+            <!-- SELECTOR MULTI-TEMA (16 Paletas) -->
             <select id="theme-selector" class="pl-select" style="width: auto; height: 34px; font-weight: 700;" onchange="GlobalApp.setTheme(this.value)">
                 <optgroup label="Base Pastel">
                     <option value="pastel-blue" selected>🟦 Azul Pastel</option>
                     <option value="pastel-green">🍵 Verde Pastel</option>
                 </optgroup>
-                <optgroup label="Claras Innovadoras">
-                    <option value="lavender">🪻 Lavanda Digital</option>
-                    <option value="terracotta">🏺 Terracota Nórdica</option>
-                    <option value="sand-cobalt">🏜️ Arena &amp; Cobalto</option>
+                <optgroup label="Claras Clásicas">
                     <option value="peach-graphite">🍑 Durazno &amp; Grafito</option>
-                    <option value="ivory-burgundy">🍷 Marfil &amp; Borgoña</option>
                 </optgroup>
-                <optgroup label="Oscuras Innovadoras">
+                <optgroup label="Claras: Vidrio, Textura y Relieve">
+                    <option value="arctic-glass">❄️ Cristal Ártico</option>
+                    <option value="blueprint-industrial">📐 Blueprint Industrial</option>
+                    <option value="matte-ceramic">🪨 Cerámica Mate</option>
+                    <option value="living-solstice">🌅 Solsticio Vivo</option>
+                    <option value="matcha-washi">🍃 Matcha &amp; Papel Washi</option>
+                </optgroup>
+                <optgroup label="Oscuras Clásicas">
                     <option value="obsidian-amber">✨ Obsidiana &amp; Ámbar</option>
-                    <option value="graphite-teal">💠 Grafito &amp; Turquesa</option>
                     <option value="plum-rosegold">🔮 Ciruela &amp; Oro Rosa</option>
-                    <option value="pine-copper">🌲 Pino Nocturno &amp; Cobre</option>
                     <option value="indigo-coral">🌃 Índigo Tokio &amp; Coral</option>
+                </optgroup>
+                <optgroup label="Oscuras: Atmosféricas y Dinámicas">
+                    <option value="aurora-boreal">🌌 Aurora Boreal</option>
+                    <option value="carbon-lime">⚡ Fibra de Carbono &amp; Lima</option>
+                    <option value="cyber-holo">💎 Cyber-Vidrio Holográfico</option>
+                    <option value="logistics-radar">📡 Radar Logístico</option>
+                    <option value="volcano-embers">🌋 Volcán &amp; Brasas</option>
                 </optgroup>
             </select>
 
@@ -814,7 +1099,7 @@
                                 <span><i class="fa-solid fa-chevron-down"></i></span>
                             </div>
                             <div class="ms-options" id="options-lbl-producto" style="padding: 0;">
-                                <div style="padding: 8px; border-bottom: 1px solid var(--border-light); position: sticky; top: 0; background: var(--surface); z-index: 2;">
+                                <div style="padding: 8px; border-bottom: 1px solid var(--border-light); position: sticky; top: 0; background: var(--solid-surface); z-index: 2;">
                                     <input type="text" id="lbl-search-prod" class="pl-input" placeholder="Buscar código o descripción..." oninput="LblApp.renderProdList(this.value)">
                                 </div>
                                 <div id="list-lbl-producto" style="max-height: 250px; overflow-y: auto; padding: 8px;">
@@ -944,8 +1229,10 @@
             toastTimer: null,
             validThemes: [
                 'pastel-blue', 'pastel-green',
-                'lavender', 'terracotta', 'sand-cobalt', 'peach-graphite', 'ivory-burgundy',
-                'obsidian-amber', 'graphite-teal', 'plum-rosegold', 'pine-copper', 'indigo-coral'
+                'peach-graphite',
+                'arctic-glass', 'blueprint-industrial', 'matte-ceramic', 'living-solstice', 'matcha-washi',
+                'obsidian-amber', 'plum-rosegold', 'indigo-coral',
+                'aurora-boreal', 'carbon-lime', 'cyber-holo', 'logistics-radar', 'volcano-embers'
             ],
 
             setTheme(theme) {
@@ -961,6 +1248,8 @@
                     const saved = localStorage.getItem('hub_logistico_theme');
                     if (saved && this.validThemes.includes(saved)) {
                         this.setTheme(saved);
+                    } else {
+                        this.setTheme('pastel-blue');
                     }
                 } catch (e) {}
             },
