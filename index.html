@@ -511,8 +511,11 @@
         .btn-outline:hover:not(:disabled) { background: var(--accent); color: var(--on-accent); }
         .btn-outline:disabled { opacity: 0.45; cursor: not-allowed; }
 
-        .btn-ghost-danger { background: transparent; color: var(--sys-red); border: 1px solid var(--sys-red); padding: 5px 10px; font-size: 10px; font-weight: 700; border-radius: 6px; cursor: pointer; transition: 0.2s; text-transform:uppercase;}
+        .btn-ghost-danger { background: transparent; color: var(--sys-red); border: 1px solid var(--sys-red); padding: 4px 8px; font-size: 10px; font-weight: 700; border-radius: 6px; cursor: pointer; transition: 0.2s; text-transform:uppercase; white-space: nowrap; }
         .btn-ghost-danger:hover { background: var(--sys-red); color: #ffffff; }
+
+        .btn-ghost-warn { background: transparent; color: var(--sys-yellow); border: 1px solid var(--sys-yellow); padding: 4px 8px; font-size: 10px; font-weight: 800; border-radius: 6px; cursor: pointer; transition: 0.2s; text-transform:uppercase; white-space: nowrap; }
+        .btn-ghost-warn:hover { background: var(--sys-yellow); color: #121214; }
 
         /* ==============================================================
            4. MULTI-SELECTORES (FILTROS)
@@ -534,9 +537,13 @@
         .ms-options {
             position: absolute; top: calc(100% + 4px); left: 0; right: 0; background: var(--solid-surface);
             border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: 0 12px 28px rgba(0,0,0,0.28);
-            max-height: 220px; overflow-y: auto; z-index: 1000; display: none; flex-direction: column; padding: 8px; gap:2px;
+            max-height: 240px; overflow-y: auto; z-index: 1000; display: none; flex-direction: column; padding: 8px; gap:2px;
         }
         .ms-options.show { display: flex; }
+        .ms-search-sticky {
+            position: sticky; top: -8px; background: var(--solid-surface);
+            padding: 4px 0 6px 0; margin-bottom: 4px; border-bottom: 1px solid var(--border-light); z-index: 3;
+        }
         .ms-option-label {
             display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight:500;
             cursor: pointer; padding: 6px 8px; border-radius: 4px; transition: background 0.2s; color: var(--text);
@@ -749,6 +756,7 @@
            7. COMPONENTES ESPECÍFICOS: ETIQUETAS
            ============================================================== */
         .badge-stock { background: var(--surface2); color: var(--text); padding: 3px 8px; border-radius: var(--radius-sm); font-size: 10px; font-weight: 800; border: 1px solid var(--border);}
+        .badge-stock-zero { background: rgba(248, 113, 113, 0.16); color: var(--sys-red); padding: 1px 5px; border-radius: 4px; font-size: 9px; font-weight: 800; border: 1px solid var(--sys-red); margin-left: 4px; vertical-align: middle; }
         .badge-bod-mini { background: var(--surface2); color: var(--accent); padding: 2px 6px; border-radius: var(--radius-sm); font-size: 10px; font-weight: 800; border: 1px solid var(--border); margin-right: 4px; }
         
         .fila-inputs { display: flex; gap: 8px; margin-bottom: 8px; }
@@ -1085,9 +1093,15 @@
                             <div class="ms-options" id="options-lbl-bodega"></div>
                         </div>
                     </div>
+
+                    <!-- Switch preventivo Ocultar Stock en 0 para filtros de Etiquetas -->
+                    <div class="toggle-wrap" onclick="document.getElementById('lbl-hide-zero').click()" title="Oculta productos con Stock 0 al buscar o filtrar por ubicación">
+                        <label>Ocultar Stock en 0</label>
+                        <input type="checkbox" id="lbl-hide-zero" class="ios-switch" onclick="event.stopPropagation()">
+                    </div>
                     
                     <button class="btn-outline" id="lbl-btn-bulk" style="margin-bottom:12px; height: 30px;" onclick="LblApp.cargarBodegaCompleta()">
-                        📦 Extraer productos (Stock > 0)
+                        📦 Extraer productos (Stock &gt; 0)
                     </button>
 
                     <!-- Select Múltiple para Buscador Individual de Productos -->
@@ -1100,7 +1114,7 @@
                             </div>
                             <div class="ms-options" id="options-lbl-producto" style="padding: 0;">
                                 <div style="padding: 8px; border-bottom: 1px solid var(--border-light); position: sticky; top: 0; background: var(--solid-surface); z-index: 2;">
-                                    <input type="text" id="lbl-search-prod" class="pl-input" placeholder="Buscar código o descripción..." oninput="LblApp.renderProdList(this.value)">
+                                    <input type="text" id="lbl-search-prod" class="pl-input" placeholder="Buscar código, descripción o ubicación..." oninput="LblApp.renderProdList(this.value)">
                                 </div>
                                 <div id="list-lbl-producto" style="max-height: 250px; overflow-y: auto; padding: 8px;">
                                     <!-- Se llena dinámicamente -->
@@ -1154,9 +1168,10 @@
                 </div>
 
                 <!-- Lista de Impresión Header -->
-                <div id="lbl-queue-section" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <div id="lbl-queue-section" style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px;">
                     <label style="margin:0; font-size: 11px; font-weight:800; color: var(--accent); text-transform:uppercase;">Lista de Impresión</label>
-                    <div style="display: flex; gap: 6px;">
+                    <div style="display: flex; gap: 5px; flex-wrap: wrap;">
+                        <button class="btn-ghost-warn" id="lbl-btn-rm-zero" onclick="LblApp.quitarStockCero()" title="Quitar de la cola los productos con Stock 0 en el maestro (mantiene OC PDF y manuales)">🚫 Quitar Stk 0</button>
                         <button class="btn-ghost-danger" style="color:var(--accent); border-color:var(--accent);" onclick="LblApp.setAllQtyToOne()" title="Poner todas las cantidades en 1">⚡ Cant. 1</button>
                         <button class="btn-ghost-danger" onclick="LblApp.limpiarCola()">🗑️ Vaciar</button>
                     </div>
@@ -1235,6 +1250,24 @@
                 'aurora-boreal', 'carbon-lime', 'cyber-holo', 'logistics-radar', 'volcano-embers'
             ],
 
+            naturalCompare(a, b) {
+                return String(a || '').localeCompare(String(b || ''), undefined, { numeric: true, sensitivity: 'base' });
+            },
+
+            parseStockNum(val) {
+                if (typeof val === 'number') return isNaN(val) ? 0 : val;
+                if (val === null || val === undefined || val === '') return 0;
+                let s = String(val).trim();
+                // Si tiene formato chileno con punto de miles y coma decimal (ej: 1.250,5)
+                if (/^\-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) {
+                    s = s.replace(/\./g, '').replace(',', '.');
+                } else if (/^\-?\d+,\d+$/.test(s)) {
+                    s = s.replace(',', '.');
+                }
+                const n = parseFloat(s);
+                return isNaN(n) ? 0 : n;
+            },
+
             setTheme(theme) {
                 const chosen = this.validThemes.includes(theme) ? theme : 'pastel-blue';
                 document.body.setAttribute('data-theme', chosen);
@@ -1307,6 +1340,15 @@
                 document.execCommand('copy');
                 document.body.removeChild(ta);
                 if (callback) callback();
+            },
+
+            filterMultiOptions(containerId, query) {
+                const q = this.normalizeSearch(query).trim();
+                const labels = document.querySelectorAll(`#${containerId} .ms-option-label`);
+                labels.forEach(lbl => {
+                    const text = this.normalizeSearch(lbl.textContent);
+                    lbl.style.display = (!q || text.includes(q)) ? 'flex' : 'none';
+                });
             },
 
             // --- SISTEMA DE AUTOGUARDADO (SOLO MAESTRO) ---
@@ -1390,7 +1432,7 @@
                                     codigo: codigoVal,
                                     familia: familiaVal,
                                     desc: String(row[kDesc] || row[3] || '').trim(),
-                                    stock: parseFloat(row[kCant]) || 0,
+                                    stock: this.parseStockNum(row[kCant]),
                                     fisico: null 
                                 };
                             }).filter(r => r.codigo !== '' && !r.codigo.toLowerCase().includes('nº producto'));
@@ -1424,6 +1466,7 @@
         const InvApp = {
             filtered: [],
             allBodegas: [],
+            skuLocCounts: {},
             currentPage: 1,
             itemsPerPage: 50,
             sortCol: null,
@@ -1431,6 +1474,7 @@
 
             reset() {
                 this.allBodegas = [];
+                this.skuLocCounts = {};
                 this.populateBodegaMultiSelect([]);
                 document.getElementById('inv-search').value = '';
                 document.getElementById('inv-search').disabled = true;
@@ -1439,8 +1483,8 @@
                 document.getElementById('inv-btn-pdf').disabled = true;
                 document.getElementById('inv-btn-send-lbl').disabled = true;
                 document.getElementById('inv-send-count').textContent = '0';
-                this.populateMultiSelect('ubicacion', [], 'Todas las ubicaciones');
-                this.populateMultiSelect('familia', [], 'Todas las familias');
+                this.populateMultiSelect('ubicacion', [], 'Todas las ubicaciones', true);
+                this.populateMultiSelect('familia', [], 'Todas las familias', false);
                 this.filtered = [];
                 this.render();
                 document.getElementById('inv-lbl-bodega').textContent = '-';
@@ -1449,7 +1493,7 @@
             },
 
             loadData() {
-                this.allBodegas = [...new Set(GlobalApp.data.map(i => i.bodega))].sort();
+                this.allBodegas = [...new Set(GlobalApp.data.map(i => i.bodega))].sort(GlobalApp.naturalCompare);
                 this.populateBodegaMultiSelect(this.allBodegas);
                 
                 document.getElementById('inv-search').disabled = false;
@@ -1539,7 +1583,7 @@
                 header.innerHTML = `<span class="ms-title">${GlobalApp.escapeHtml(title)}</span><span><i class="fa-solid fa-chevron-down"></i></span>`;
             },
             
-            populateMultiSelect(type, items, emptyText) {
+            populateMultiSelect(type, items, emptyText, withSearch = false) {
                 const container = document.getElementById(`options-${type}`);
                 const header = document.getElementById(`header-${type}`);
                 container.innerHTML = '';
@@ -1550,6 +1594,13 @@
                 }
                 header.classList.remove('disabled');
                 header.innerHTML = `<span class="ms-title">${emptyText}</span><span><i class="fa-solid fa-chevron-down"></i></span>`;
+
+                if (withSearch && items.length > 8) {
+                    const searchWrap = document.createElement('div');
+                    searchWrap.className = 'ms-search-sticky';
+                    searchWrap.innerHTML = `<input type="text" class="pl-input" style="height:28px; font-size:11px;" placeholder="Filtrar lista..." oninput="GlobalApp.filterMultiOptions('options-${type}', this.value)">`;
+                    container.appendChild(searchWrap);
+                }
                 
                 items.forEach(item => {
                     const label = document.createElement('label');
@@ -1563,7 +1614,7 @@
             handleMultiChange(type, emptyText) {
                 const container = document.getElementById(`options-${type}`);
                 const header = document.getElementById(`header-${type}`);
-                const checkedCount = container.querySelectorAll('input:checked').length;
+                const checkedCount = container.querySelectorAll('input[type="checkbox"]:checked').length;
                 
                 if (checkedCount === 0) header.innerHTML = `<span class="ms-title">${emptyText}</span><span><i class="fa-solid fa-chevron-down"></i></span>`;
                 else if (checkedCount === 1) header.innerHTML = `<span class="ms-title">1 seleccionada</span><span><i class="fa-solid fa-chevron-down"></i></span>`;
@@ -1576,11 +1627,11 @@
                 const selectedBodegas = this.getSelectedBodegas();
                 const subset = GlobalApp.data.filter(i => selectedBodegas.includes(i.bodega));
 
-                const ubicaciones = [...new Set(subset.map(i => i.ubicacion))].sort();
-                this.populateMultiSelect('ubicacion', ubicaciones, 'Todas las ubicaciones');
+                const ubicaciones = [...new Set(subset.map(i => i.ubicacion))].sort(GlobalApp.naturalCompare);
+                this.populateMultiSelect('ubicacion', ubicaciones, 'Todas las ubicaciones', true);
                 
-                const familias = [...new Set(subset.map(i => i.familia))].sort();
-                this.populateMultiSelect('familia', familias, 'Todas las familias');
+                const familias = [...new Set(subset.map(i => i.familia))].sort(GlobalApp.naturalCompare);
+                this.populateMultiSelect('familia', familias, 'Todas las familias', true);
             },
 
             applyFilters() {
@@ -1591,8 +1642,23 @@
                 const searchVal = GlobalApp.normalizeSearch(document.getElementById('inv-search').value).trim();
                 const searchTerms = searchVal.split(' ').filter(term => term !== '');
                 
-                const selUbiArray = Array.from(document.querySelectorAll('#options-ubicacion input:checked')).map(cb => cb.value);
-                const selFamArray = Array.from(document.querySelectorAll('#options-familia input:checked')).map(cb => cb.value);
+                const selUbiArray = Array.from(document.querySelectorAll('#options-ubicacion input[type="checkbox"]:checked')).map(cb => cb.value);
+                const selFamArray = Array.from(document.querySelectorAll('#options-familia input[type="checkbox"]:checked')).map(cb => cb.value);
+
+                // Evaluar ubicaciones distintas (Bodega + Ubicación) por SKU sobre las bodegas activas (y filtro de stock)
+                // Así el badge y "Solo +1 Ubicación" siguen siendo exactos incluso si filtras por una ubicación específica
+                const scopeForMulti = GlobalApp.data.filter(item =>
+                    selectedBodegas.includes(item.bodega) && (!hideZero || item.stock > 0)
+                );
+                const skuLocSets = {};
+                scopeForMulti.forEach(item => {
+                    if (!skuLocSets[item.codigo]) skuLocSets[item.codigo] = new Set();
+                    skuLocSets[item.codigo].add(`${item.bodega}||${item.ubicacion}`);
+                });
+                this.skuLocCounts = {};
+                Object.keys(skuLocSets).forEach(cod => {
+                    this.skuLocCounts[cod] = skuLocSets[cod].size;
+                });
 
                 const baseFiltered = GlobalApp.data.filter(item => {
                     let match = selectedBodegas.includes(item.bodega);
@@ -1609,17 +1675,17 @@
                     return match;
                 });
 
-                // Contar cuántos SKUs tienen más de 1 ubicación dentro de la selección actual
-                const skuCounts = {};
+                const multiSkusInView = new Set();
                 baseFiltered.forEach(item => {
-                    skuCounts[item.codigo] = (skuCounts[item.codigo] || 0) + 1;
+                    if ((this.skuLocCounts[item.codigo] || 0) > 1) {
+                        multiSkusInView.add(item.codigo);
+                    }
                 });
 
-                const multiSkuCount = Object.values(skuCounts).filter(c => c > 1).length;
                 const multiBadge = document.getElementById('inv-multi-badge');
                 if (multiBadge) {
-                    if (multiSkuCount > 0) {
-                        multiBadge.textContent = `${multiSkuCount} SKU`;
+                    if (multiSkusInView.size > 0) {
+                        multiBadge.textContent = `${multiSkusInView.size} SKU`;
                         multiBadge.style.display = 'inline-block';
                     } else {
                         multiBadge.style.display = 'none';
@@ -1628,7 +1694,7 @@
 
                 // Aplicar filtro de Solo +1 Ubicación si está activado
                 this.filtered = onlyMulti
-                    ? baseFiltered.filter(item => skuCounts[item.codigo] > 1)
+                    ? baseFiltered.filter(item => (this.skuLocCounts[item.codigo] || 0) > 1)
                     : baseFiltered;
 
                 // Actualizar etiqueta superior de bodegas activas
@@ -1654,9 +1720,9 @@
                 } else if (onlyMulti) {
                     // Agrupar productos repetidos juntos por código, bodega y ubicación
                     this.filtered.sort((a, b) =>
-                        a.codigo.localeCompare(b.codigo, undefined, { numeric: true }) ||
-                        a.bodega.localeCompare(b.bodega, undefined, { numeric: true }) ||
-                        a.ubicacion.localeCompare(b.ubicacion, undefined, { numeric: true })
+                        GlobalApp.naturalCompare(a.codigo, b.codigo) ||
+                        GlobalApp.naturalCompare(a.bodega, b.bodega) ||
+                        GlobalApp.naturalCompare(a.ubicacion, b.ubicacion)
                     );
                 }
 
@@ -1670,10 +1736,10 @@
                 const mode = document.getElementById('inv-lbl-qty-mode').value;
                 if (mode === 'one') return 1;
                 if (item.fisico !== null && !isNaN(item.fisico) && item.fisico > 0) {
-                    return Math.round(item.fisico);
+                    return Math.max(1, Math.ceil(item.fisico));
                 }
                 if (item.stock > 0) {
-                    return Math.round(item.stock);
+                    return Math.max(1, Math.ceil(item.stock));
                 }
                 return 1;
             },
@@ -1691,12 +1757,14 @@
 
                 if (existing) {
                     existing.cantidad = qty;
+                    existing.stock = item.stock;
                 } else {
                     LblApp.queue.push({
                         codigo: item.codigo,
                         desc: item.desc,
                         ubicacion: item.ubicacion,
                         bodega: item.bodega,
+                        stock: item.stock,
                         cantidad: qty,
                         oc: ""
                     });
@@ -1732,6 +1800,7 @@
 
                     if (existing) {
                         existing.cantidad = qty;
+                        existing.stock = item.stock;
                         updated++;
                     } else {
                         LblApp.queue.push({
@@ -1739,6 +1808,7 @@
                             desc: item.desc,
                             ubicacion: item.ubicacion,
                             bodega: item.bodega,
+                            stock: item.stock,
                             cantidad: qty,
                             oc: ""
                         });
@@ -1784,8 +1854,7 @@
                         valB = valB !== null ? Number(valB) : -999999;
                         return this.sortAsc ? valA - valB : valB - valA;
                     }
-                    valA = String(valA || ''); valB = String(valB || '');
-                    const cmp = valA.localeCompare(valB, undefined, { numeric: true });
+                    const cmp = GlobalApp.naturalCompare(valA, valB);
                     return this.sortAsc ? cmp : -cmp;
                 });
             },
@@ -1846,12 +1915,6 @@
                     return;
                 }
 
-                // Detectar SKUs repetidos en las bodegas/ubicaciones seleccionadas para resaltar visualmente
-                const skuCounts = {};
-                this.filtered.forEach(item => {
-                    skuCounts[item.codigo] = (skuCounts[item.codigo] || 0) + 1;
-                });
-
                 const total = Math.ceil(this.filtered.length / this.itemsPerPage);
                 const start = (this.currentPage - 1) * this.itemsPerPage;
                 const pageData = this.filtered.slice(start, start + this.itemsPerPage);
@@ -1868,8 +1931,9 @@
                         const cls = diff > 0 ? 'text-success' : diff < 0 ? 'text-danger' : 'text-neutral';
                         diffHtml = `<td id="diff-${r.id}" class="${cls}" style="text-align:center; font-size:14px;">${diff > 0 ? '+' : ''}${diff}</td>`;
                     }
-                    const multiBadge = skuCounts[r.codigo] > 1
-                        ? `<span class="badge-multi-sku" title="Producto presente en ${skuCounts[r.codigo]} bodegas/ubicaciones">${skuCounts[r.codigo]} ubic.</span>`
+                    const locCount = this.skuLocCounts[r.codigo] || 1;
+                    const multiBadge = locCount > 1
+                        ? `<span class="badge-multi-sku" title="Producto presente en ${locCount} bodegas/ubicaciones">${locCount} ubic.</span>`
                         : '';
 
                     return `<tr>
@@ -1994,10 +2058,22 @@
                 icon.className = collapsed ? 'fa-solid fa-chevron-down' : 'fa-solid fa-chevron-up';
             },
 
+            syncPreviewIfOpen() {
+                const cont = document.getElementById('lbl-print-container');
+                if (!cont) return;
+                if (this.queue.length === 0) {
+                    cont.innerHTML = '';
+                    document.getElementById('lbl-msg-area').style.display = 'block';
+                } else if (cont.children.length > 0) {
+                    this.generarVistaPrevia();
+                }
+            },
+
             reset() {
                 this.allBodegas = [];
                 this.populateBodegaMultiSelect([]);
-                this.populateMultiSelect('lbl-ubicacion', [], 'Seleccionar ubicaciones');
+                this.populateMultiSelect('lbl-ubicacion', [], 'Seleccionar ubicaciones', true);
+                document.getElementById('lbl-hide-zero').checked = false;
                 document.getElementById('header-lbl-producto').classList.add('disabled');
                 document.getElementById('header-lbl-producto').innerHTML = `<span class="ms-title">Buscar y seleccionar...</span><span><i class="fa-solid fa-chevron-down"></i></span>`;
                 document.getElementById('list-lbl-producto').innerHTML = '';
@@ -2011,7 +2087,7 @@
             },
 
             loadData() {
-                this.allBodegas = [...new Set(GlobalApp.data.map(i => i.bodega))].sort();
+                this.allBodegas = [...new Set(GlobalApp.data.map(i => i.bodega))].sort(GlobalApp.naturalCompare);
                 this.populateBodegaMultiSelect(this.allBodegas);
                 
                 document.getElementById('header-lbl-producto').classList.remove('disabled');
@@ -2059,6 +2135,24 @@
                 });
             },
 
+            pruneStagedProducts() {
+                const selectedBodegas = this.getSelectedBodegas();
+                const hideZero = document.getElementById('lbl-hide-zero').checked;
+                const validIds = new Set(
+                    GlobalApp.data
+                        .filter(p => selectedBodegas.includes(p.bodega) && (!hideZero || p.stock > 0))
+                        .map(p => p.id)
+                );
+                let changed = false;
+                this.stagedProductIds.forEach(id => {
+                    if (!validIds.has(id)) {
+                        this.stagedProductIds.delete(id);
+                        changed = true;
+                    }
+                });
+                if (changed) this.updateProdHeader();
+            },
+
             handleBodegaChange(isAllToggle) {
                 const allCb = document.getElementById('lbl-bod-all');
                 const items = Array.from(document.querySelectorAll('#options-lbl-bodega .lbl-bod-item'));
@@ -2071,9 +2165,16 @@
                 }
 
                 this.updateBodegaHeader();
+                this.pruneStagedProducts();
                 this.updateMultiSelects();
                 document.getElementById('lbl-search-prod').value = '';
                 this.renderProdList();
+            },
+
+            handleHideZeroChange() {
+                this.pruneStagedProducts();
+                this.updateMultiSelects();
+                this.renderProdList(document.getElementById('lbl-search-prod').value);
             },
 
             getSelectedBodegas() {
@@ -2101,7 +2202,7 @@
                 header.innerHTML = `<span class="ms-title">${GlobalApp.escapeHtml(title)}</span><span><i class="fa-solid fa-chevron-down"></i></span>`;
             },
             
-            populateMultiSelect(type, items, emptyText) {
+            populateMultiSelect(type, items, emptyText, withSearch = false) {
                 const container = document.getElementById(`options-${type}`);
                 const header = document.getElementById(`header-${type}`);
                 container.innerHTML = '';
@@ -2112,6 +2213,13 @@
                 }
                 header.classList.remove('disabled');
                 header.innerHTML = `<span class="ms-title">${emptyText}</span><span><i class="fa-solid fa-chevron-down"></i></span>`;
+
+                if (withSearch && items.length > 8) {
+                    const searchWrap = document.createElement('div');
+                    searchWrap.className = 'ms-search-sticky';
+                    searchWrap.innerHTML = `<input type="text" class="pl-input" style="height:28px; font-size:11px;" placeholder="Buscar ubicación..." oninput="GlobalApp.filterMultiOptions('options-${type}', this.value)">`;
+                    container.appendChild(searchWrap);
+                }
                 
                 items.forEach(item => {
                     const label = document.createElement('label');
@@ -2125,7 +2233,7 @@
             handleMultiChange(type, emptyText) {
                 const container = document.getElementById(`options-${type}`);
                 const header = document.getElementById(`header-${type}`);
-                const checkedCount = container.querySelectorAll('input:checked').length;
+                const checkedCount = container.querySelectorAll('input[type="checkbox"]:checked').length;
                 
                 if (checkedCount === 0) header.innerHTML = `<span class="ms-title">${emptyText}</span><span><i class="fa-solid fa-chevron-down"></i></span>`;
                 else if (checkedCount === 1) header.innerHTML = `<span class="ms-title">1 seleccionada</span><span><i class="fa-solid fa-chevron-down"></i></span>`;
@@ -2134,12 +2242,17 @@
 
             updateMultiSelects() {
                 const selectedBodegas = this.getSelectedBodegas();
+                const hideZero = document.getElementById('lbl-hide-zero').checked;
                 if(selectedBodegas.length === 0) {
-                    this.populateMultiSelect('lbl-ubicacion', [], 'Seleccionar ubicaciones');
+                    this.populateMultiSelect('lbl-ubicacion', [], 'Seleccionar ubicaciones', true);
                     return;
                 }
-                const ubicaciones = [...new Set(GlobalApp.data.filter(i => selectedBodegas.includes(i.bodega)).map(i => i.ubicacion))].sort();
-                this.populateMultiSelect('lbl-ubicacion', ubicaciones, 'Seleccionar ubicaciones');
+                const ubicaciones = [...new Set(
+                    GlobalApp.data
+                        .filter(i => selectedBodegas.includes(i.bodega) && (!hideZero || i.stock > 0))
+                        .map(i => i.ubicacion)
+                )].sort(GlobalApp.naturalCompare);
+                this.populateMultiSelect('lbl-ubicacion', ubicaciones, 'Seleccionar ubicaciones', true);
             },
 
             // Helper para validar duplicados respetando Bodega + Ubicación + Código
@@ -2153,35 +2266,50 @@
 
             agregarUbicacionesSeleccionadas() {
                 const selectedBodegas = this.getSelectedBodegas();
+                const hideZero = document.getElementById('lbl-hide-zero').checked;
                 if(selectedBodegas.length === 0) {
                     alert("Selecciona al menos una bodega primero.");
                     return;
                 }
                 
-                const selUbiArray = Array.from(document.querySelectorAll('#options-lbl-ubicacion input:checked')).map(cb => cb.value);
+                const selUbiArray = Array.from(document.querySelectorAll('#options-lbl-ubicacion input[type="checkbox"]:checked')).map(cb => cb.value);
                 if(selUbiArray.length === 0) {
                     alert("Selecciona al menos una ubicación de la lista.");
                     return;
                 }
 
-                const matchProds = GlobalApp.data.filter(p => selectedBodegas.includes(p.bodega) && selUbiArray.includes(p.ubicacion));
+                const matchProds = GlobalApp.data.filter(p =>
+                    selectedBodegas.includes(p.bodega) &&
+                    selUbiArray.includes(p.ubicacion) &&
+                    (!hideZero || p.stock > 0)
+                );
                 let added = 0;
                 
                 matchProds.forEach(p => {
                     if(!this.isInQueue(p)) { 
-                        this.queue.push({ codigo: p.codigo, desc: p.desc, ubicacion: p.ubicacion, bodega: p.bodega, cantidad: p.stock > 0 ? p.stock : 1, oc: "" }); 
+                        this.queue.push({
+                            codigo: p.codigo,
+                            desc: p.desc,
+                            ubicacion: p.ubicacion,
+                            bodega: p.bodega,
+                            stock: p.stock,
+                            cantidad: p.stock > 0 ? Math.max(1, Math.ceil(p.stock)) : 1,
+                            oc: ""
+                        }); 
                         added++;
                     }
                 });
                 
                 if(added > 0) {
                     this.renderQueue();
+                    this.syncPreviewIfOpen();
                     
-                    document.querySelectorAll('#options-lbl-ubicacion input:checked').forEach(cb => cb.checked = false);
+                    document.querySelectorAll('#options-lbl-ubicacion input[type="checkbox"]:checked').forEach(cb => cb.checked = false);
                     this.handleMultiChange('lbl-ubicacion', 'Seleccionar ubicaciones');
                     document.getElementById('options-lbl-ubicacion').classList.remove('show');
+                    GlobalApp.showToast(`${added} producto(s) agregados desde ubicación`);
                 } else {
-                    alert("Los productos de esas ubicaciones ya están en la cola de impresión.");
+                    alert("No hay productos nuevos para agregar en esas ubicaciones (o ya están en la cola).");
                 }
             },
 
@@ -2196,22 +2324,29 @@
                 GlobalApp.data.forEach(p => {
                     if(selectedBodegas.includes(p.bodega) && p.stock > 0) {
                         if(!this.isInQueue(p)) {
-                            this.queue.push({ codigo: p.codigo, desc: p.desc, ubicacion: p.ubicacion, bodega: p.bodega, cantidad: 1, oc: "" });
+                            this.queue.push({
+                                codigo: p.codigo,
+                                desc: p.desc,
+                                ubicacion: p.ubicacion,
+                                bodega: p.bodega,
+                                stock: p.stock,
+                                cantidad: 1,
+                                oc: ""
+                            });
                             added++;
                         }
                     }
                 });
                 if(added > 0) {
                     this.renderQueue();
+                    this.syncPreviewIfOpen();
+                    GlobalApp.showToast(`${added} producto(s) con Stock > 0 agregados`);
                 } else {
                     alert("No hay productos nuevos con stock > 0 en las bodegas seleccionadas.");
                 }
             },
 
-            handleProdChange(cb) {
-                if(cb.checked) this.stagedProductIds.add(cb.value);
-                else this.stagedProductIds.delete(cb.value);
-                
+            updateProdHeader() {
                 const header = document.getElementById('header-lbl-producto');
                 const count = this.stagedProductIds.size;
                 if (count === 0) header.innerHTML = `<span class="ms-title">Buscar y seleccionar...</span><span><i class="fa-solid fa-chevron-down"></i></span>`;
@@ -2219,21 +2354,37 @@
                 else header.innerHTML = `<span class="ms-title">${count} productos seleccionados</span><span><i class="fa-solid fa-chevron-down"></i></span>`;
             },
 
+            handleProdChange(cb) {
+                if(cb.checked) this.stagedProductIds.add(cb.value);
+                else this.stagedProductIds.delete(cb.value);
+                this.updateProdHeader();
+            },
+
             renderProdList(term = '') {
                 const list = document.getElementById('list-lbl-producto');
                 const selectedBodegas = this.getSelectedBodegas();
+                const hideZero = document.getElementById('lbl-hide-zero').checked;
                 if(selectedBodegas.length === 0) {
                     list.innerHTML = `<div style="padding: 10px; color: var(--text-tertiary); text-align: center;">Seleccione al menos una bodega</div>`;
                     return;
                 }
 
-                let filtered = GlobalApp.data.filter(p => selectedBodegas.includes(p.bodega));
-                if(term) {
-                    const q = term.toLowerCase();
-                    filtered = filtered.filter(p => p.codigo.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q));
+                let filtered = GlobalApp.data.filter(p => selectedBodegas.includes(p.bodega) && (!hideZero || p.stock > 0));
+                const searchTerms = GlobalApp.normalizeSearch(term).trim().split(' ').filter(t => t !== '');
+                if(searchTerms.length > 0) {
+                    filtered = filtered.filter(p => {
+                        const codNorm = GlobalApp.normalizeSearch(p.codigo);
+                        const descNorm = GlobalApp.normalizeSearch(p.desc);
+                        const ubiNorm = GlobalApp.normalizeSearch(p.ubicacion);
+                        return searchTerms.every(t => codNorm.includes(t) || descNorm.includes(t) || ubiNorm.includes(t));
+                    });
                 }
 
-                const selectedProds = GlobalApp.data.filter(p => this.stagedProductIds.has(p.id));
+                const selectedProds = GlobalApp.data.filter(p =>
+                    this.stagedProductIds.has(p.id) &&
+                    selectedBodegas.includes(p.bodega) &&
+                    (!hideZero || p.stock > 0)
+                );
                 const selectedIds = new Set(selectedProds.map(p => p.id));
                 
                 const toRender = [];
@@ -2253,13 +2404,14 @@
                 list.innerHTML = finalRender.map(p => {
                     const isChecked = this.stagedProductIds.has(p.id) ? 'checked' : '';
                     const bodBadge = showBodegaBadge ? `<span class="badge-bod-mini">${GlobalApp.escapeHtml(p.bodega)}</span>` : '';
+                    const stkClass = p.stock <= 0 ? 'badge-stock-zero' : 'badge-stock';
                     return `
                     <label class="ms-option-label" style="align-items:flex-start; padding: 10px; border-bottom: 1px solid var(--border-light);">
                         <input type="checkbox" value="${p.id}" ${isChecked} onchange="LblApp.handleProdChange(this)" style="margin-top:2px;">
                         <div style="line-height:1.3; width:100%;">
                             <strong style="color:var(--accent); font-size:12px;">${GlobalApp.escapeHtml(p.codigo)}</strong><br>
                             <span style="font-size:11px; color:var(--text); display:block; margin-bottom:4px;">${GlobalApp.escapeHtml(p.desc)}</span>
-                            ${bodBadge}<span class="badge-stock">Stk: ${p.stock}</span>
+                            ${bodBadge}<span class="${stkClass}" style="margin-left:0;">Stk: ${p.stock}</span>
                         </div>
                     </label>`;
                 }).join('');
@@ -2276,9 +2428,13 @@
                     if(p) {
                         if(!this.isInQueue(p)) {
                             this.queue.push({
-                                codigo: p.codigo, desc: p.desc,
-                                ubicacion: p.ubicacion, bodega: p.bodega,
-                                cantidad: p.stock > 0 ? p.stock : 1, oc: ""
+                                codigo: p.codigo,
+                                desc: p.desc,
+                                ubicacion: p.ubicacion,
+                                bodega: p.bodega,
+                                stock: p.stock,
+                                cantidad: p.stock > 0 ? Math.max(1, Math.ceil(p.stock)) : 1,
+                                oc: ""
                             });
                             added++;
                         }
@@ -2287,12 +2443,14 @@
                 
                 if(added > 0) {
                     this.renderQueue();
+                    this.syncPreviewIfOpen();
+                    GlobalApp.showToast(`${added} producto(s) agregados a la cola`);
                 } else {
                     alert("Los productos seleccionados ya estaban en la cola de impresión.");
                 }
                 
                 this.stagedProductIds.clear();
-                this.handleProdChange({checked: false, value: 'dummy'}); 
+                this.updateProdHeader();
                 this.renderProdList(document.getElementById('lbl-search-prod').value); 
                 document.getElementById('options-lbl-producto').classList.remove('show');
             },
@@ -2322,18 +2480,42 @@
 
                 if (!cod || !desc) { alert("Los campos 'Código' y 'Descripción' son obligatorios."); return; }
 
-                this.queue.push({ codigo: cod, desc: desc, ubicacion: ubi, bodega: bod, cantidad: cant, oc: oc });
+                this.queue.push({ codigo: cod, desc: desc, ubicacion: ubi, bodega: bod, stock: null, isManual: true, cantidad: cant, oc: oc });
                 this.renderQueue();
+                this.syncPreviewIfOpen();
                 
                 document.getElementById('man-cod').value = ''; document.getElementById('man-desc').value = '';
                 document.getElementById('man-bod').value = ''; document.getElementById('man-ubi').value = '';
                 document.getElementById('man-oc').value = ''; document.getElementById('man-cant').value = '1';
             },
 
+            quitarStockCero() {
+                if (this.queue.length === 0) return;
+                const before = this.queue.length;
+                // Elimina artículos del maestro con Stock <= 0 (protege OC PDF y manuales) y filas con cantidad 0
+                this.queue = this.queue.filter(item => {
+                    if (item.cantidad <= 0) return false;
+                    if (item.isFromOC || item.oc || item.isManual) return true;
+                    if (item.stock !== null && item.stock !== undefined && item.stock <= 0) return false;
+                    return true;
+                });
+
+                const removed = before - this.queue.length;
+                this.renderQueue();
+                this.syncPreviewIfOpen();
+
+                if (removed > 0) {
+                    GlobalApp.showToast(`Se quitaron ${removed} producto(s) con Stock 0 de la cola`);
+                } else {
+                    GlobalApp.showToast('No hay productos con Stock 0 en la cola');
+                }
+            },
+
             setAllQtyToOne() {
                 if (this.queue.length === 0) return;
                 this.queue.forEach(item => item.cantidad = 1);
                 this.renderQueue();
+                this.syncPreviewIfOpen();
             },
 
             limpiarCola() {
@@ -2346,23 +2528,22 @@
             },
 
             updateQty(i, val) { 
-                this.queue[i].cantidad = parseInt(val) || 0; 
+                const parsed = parseInt(val);
+                this.queue[i].cantidad = (!isNaN(parsed) && parsed > 0) ? parsed : 0; 
                 this.renderQueueUpdateOnly(); 
             },
             
             removeItem(i) { 
                 this.queue.splice(i, 1); 
                 this.renderQueue(); 
+                this.syncPreviewIfOpen();
             },
             
             sortByCode() {
                 this.sortAsc = !this.sortAsc;
                 this.queue.sort((a, b) => {
-                    const codA = String(a.codigo || '').toLowerCase();
-                    const codB = String(b.codigo || '').toLowerCase();
-                    if (codA < codB) return this.sortAsc ? -1 : 1;
-                    if (codA > codB) return this.sortAsc ? 1 : -1;
-                    return 0;
+                    const cmp = GlobalApp.naturalCompare(a.codigo, b.codigo);
+                    return this.sortAsc ? cmp : -cmp;
                 });
                 this.renderQueue();
             },
@@ -2382,27 +2563,36 @@
             renderQueue() {
                 const tbody = document.getElementById('lbl-cola-tbody');
                 let tEti = 0;
+                let zeroCount = 0;
                 
                 if(this.queue.length === 0) {
                     tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; padding:15px; color:var(--text-tertiary);">Cola vacía</td></tr>';
                 } else {
                     tbody.innerHTML = this.queue.map((item, i) => {
                         tEti += item.cantidad;
+                        const isMasterZero = !item.isFromOC && !item.oc && !item.isManual && item.stock !== null && item.stock !== undefined && item.stock <= 0;
+                        if (isMasterZero) zeroCount++;
+                        const zeroBadge = isMasterZero ? `<span class="badge-stock-zero" title="Este producto tiene Stock 0 en el maestro">STK 0</span>` : '';
                         const ocBadge = item.oc ? `<span style="background:var(--accent); color:var(--on-accent); padding:1px 4px; border-radius:3px; font-size:9px; font-weight:800; margin-left:4px;">OC ${GlobalApp.escapeHtml(item.oc)}</span>` : '';
                         const locMeta = [item.bodega, item.ubicacion].filter(Boolean).join(' · ');
                         return `
                         <tr>
                             <td style="overflow:hidden;">
                                 <div style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-                                    <strong style="font-size:11px; color:var(--text);">${GlobalApp.escapeHtml(item.codigo)}</strong>${ocBadge}
+                                    <strong style="font-size:11px; color:var(--text);">${GlobalApp.escapeHtml(item.codigo)}</strong>${ocBadge}${zeroBadge}
                                     <span style="font-size:9px; color:var(--accent); font-weight:700; margin-left:4px;">${GlobalApp.escapeHtml(locMeta)}</span>
                                 </div>
                                 <span class="cola-desc-text" title="${GlobalApp.escapeHtml(item.desc)}">${GlobalApp.escapeHtml(item.desc)}</span>
                             </td>
-                            <td style="text-align:center;"><input type="number" class="input-tabla-cantidad" value="${item.cantidad}" oninput="LblApp.updateQty(${i}, this.value)"></td>
+                            <td style="text-align:center;"><input type="number" min="0" class="input-tabla-cantidad" value="${item.cantidad}" oninput="LblApp.updateQty(${i}, this.value)" onchange="LblApp.syncPreviewIfOpen()"></td>
                             <td style="text-align:center;"><button class="btn-ghost-danger" style="padding:4px 6px; height:auto; display:inline-block;" onclick="LblApp.removeItem(${i})"><i class="fa-solid fa-xmark"></i></button></td>
                         </tr>`;
                     }).join('');
+                }
+
+                const rmZeroBtn = document.getElementById('lbl-btn-rm-zero');
+                if (rmZeroBtn) {
+                    rmZeroBtn.innerHTML = zeroCount > 0 ? `🚫 Quitar Stk 0 (${zeroCount})` : `🚫 Quitar Stk 0`;
                 }
                 
                 document.getElementById('lbl-total-eti').textContent = tEti;
@@ -2480,6 +2670,8 @@
                                         desc: match ? match.desc : dsc,
                                         ubicacion: (match && match.ubicacion && match.ubicacion !== "S/U") ? match.ubicacion : "", 
                                         bodega: pdfBodega,
+                                        stock: match ? match.stock : null,
+                                        isFromOC: true,
                                         cantidad: cant, 
                                         oc: nroOc
                                     });
@@ -2509,7 +2701,9 @@
                                                     codigo: cod, 
                                                     desc: dsc, 
                                                     ubicacion: (match && match.ubicacion && match.ubicacion !== "S/U") ? match.ubicacion : "", 
-                                                    bodega: pdfBodega, 
+                                                    bodega: pdfBodega,
+                                                    stock: match ? match.stock : null,
+                                                    isFromOC: true,
                                                     cantidad: cant, 
                                                     oc: nroOc
                                                 });
@@ -2533,7 +2727,9 @@
                                             codigo: p.codigo, 
                                             desc: p.desc, 
                                             ubicacion: (p.ubicacion && p.ubicacion !== "S/U") ? p.ubicacion : "", 
-                                            bodega: pdfBodega, 
+                                            bodega: pdfBodega,
+                                            stock: p.stock,
+                                            isFromOC: true,
                                             cantidad: 1, 
                                             oc: nroOc
                                         });
@@ -2544,6 +2740,7 @@
                         }
                         
                         this.renderQueue();
+                        this.syncPreviewIfOpen();
                         
                         if (added > 0) {
                             document.getElementById('txt-pdf-status').innerHTML = `<span style="color:var(--sys-green); font-weight:700;">Cargado (${added} eti)</span>`;
@@ -2565,7 +2762,11 @@
                     for (let i = 0; i < item.cantidad; i++) flattened.push({...item});
                 });
 
-                if (flattened.length === 0) return;
+                if (flattened.length === 0) {
+                    document.getElementById('lbl-print-container').innerHTML = '';
+                    document.getElementById('lbl-msg-area').style.display = 'block';
+                    return;
+                }
                 
                 document.getElementById('lbl-msg-area').style.display = 'none';
                 const cont = document.getElementById('lbl-print-container');
@@ -2666,8 +2867,10 @@
         document.getElementById('inv-search').addEventListener('input', () => InvApp.applyFilters());
         document.getElementById('inv-hide-zero').addEventListener('change', () => InvApp.applyFilters());
         document.getElementById('inv-only-multi').addEventListener('change', () => InvApp.applyFilters());
-        document.getElementById('inv-print-ubica').addEventListener('change', () => InvApp.applyFilters());
         document.getElementById('inv-btn-pdf').addEventListener('click', () => InvApp.exportPDF());
+
+        // Listeners Etiquetas
+        document.getElementById('lbl-hide-zero').addEventListener('change', () => LblApp.handleHideZeroChange());
 
     </script>
 </body>
