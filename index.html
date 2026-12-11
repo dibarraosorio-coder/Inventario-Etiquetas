@@ -1400,12 +1400,31 @@
                                 
                                 let kBod = keys.find(k => this.normalizeStr(k).includes('codalmacen')) || findK(['almacen', 'bodega']);
                                 const kUbi = findK(['ubicacion']);
-                                const kCod = findK(['nproducto', 'codigo', 'item']);
-                                const kDesc = findK(['descrip']);
+                                const kCod = keys.find(k => {
+                                    const n = this.normalizeStr(k);
+                                    return n.includes('nproducto') || n.includes('codigo');
+                                }) || keys.find(k => {
+                                    const n = this.normalizeStr(k);
+                                    return n.includes('item') && !n.includes('descrip');
+                                });
+
+                                // Prioridad estricta a "ItemDescription"; respaldo en "Descripción producto" solo si viene vacía
+                                const kItemDesc = keys.find(k => {
+                                    const n = this.normalizeStr(k);
+                                    return n === 'itemdescription' || n.includes('itemdescrip');
+                                });
+                                const kFallbackDesc = keys.find(k => {
+                                    const n = this.normalizeStr(k);
+                                    return n.includes('descrip') && k !== kItemDesc;
+                                });
+
                                 const kCant = findK(['cantidad', 'stock', 'sistema', 'base']);
                                 
                                 const codigoVal = String(row[kCod] || '').trim();
                                 const familiaVal = codigoVal.length >= 3 ? codigoVal.substring(0,3).toUpperCase() : 'OTRO';
+                                const itemDescVal = kItemDesc ? String(row[kItemDesc] || '').trim() : '';
+                                const fallbackDescVal = kFallbackDesc ? String(row[kFallbackDesc] || '').trim() : '';
+                                const descVal = itemDescVal || fallbackDescVal || String(row[3] || '').trim();
 
                                 return {
                                     id: `item_${index}`,
@@ -1413,7 +1432,8 @@
                                     ubicacion: String(row[kUbi] || 'S/U').trim(),
                                     codigo: codigoVal,
                                     familia: familiaVal,
-                                    desc: String(row[kDesc] || row[3] || '').trim(),
+                                    desc: descVal,
+                                    descAlt: fallbackDescVal,
                                     stock: this.parseStockNum(row[kCant]),
                                     fisico: null
                                 };
@@ -1713,6 +1733,7 @@
                 if (existing) {
                     existing.cantidad = qty;
                     existing.stock = item.stock;
+                    existing.desc = item.desc;
                 } else {
                     LblApp.queue.push({
                         codigo: item.codigo, desc: item.desc, ubicacion: item.ubicacion,
@@ -1748,6 +1769,7 @@
                     if (existing) {
                         existing.cantidad = qty;
                         existing.stock = item.stock;
+                        existing.desc = item.desc;
                         updated++;
                     } else {
                         LblApp.queue.push({
@@ -2521,7 +2543,12 @@
                                             }
                                         }
                                     }
-                                    let match = GlobalApp.data.find(p => p.codigo.toLowerCase() === cod.toLowerCase() || p.desc.toLowerCase() === dsc.toLowerCase());
+                                    let dscLow = dsc.toLowerCase();
+                                    let match = GlobalApp.data.find(p =>
+                                        p.codigo.toLowerCase() === cod.toLowerCase() ||
+                                        p.desc.toLowerCase() === dscLow ||
+                                        (p.descAlt && p.descAlt.toLowerCase() === dscLow)
+                                    );
                                     this.queue.push({
                                         codigo: match ? match.codigo : cod,
                                         desc: match ? match.desc : dsc,
@@ -2545,7 +2572,12 @@
                                             let nextLine = lines[i + j].trim();
                                             if (/[a-zA-Z]{5,}/.test(nextLine) && !/^(descripci|cantidad|precio|total|subtotal|valor)/i.test(nextLine)) {
                                                 let dsc = nextLine, cod = "S/C";
-                                                let match = GlobalApp.data.find(p => p.desc.toLowerCase() === dsc.toLowerCase() || p.desc.toLowerCase().includes(dsc.toLowerCase()));
+                                                let dscLow = dsc.toLowerCase();
+                                                let match = GlobalApp.data.find(p =>
+                                                    p.desc.toLowerCase() === dscLow ||
+                                                    p.desc.toLowerCase().includes(dscLow) ||
+                                                    (p.descAlt && (p.descAlt.toLowerCase() === dscLow || p.descAlt.toLowerCase().includes(dscLow)))
+                                                );
                                                 if(match) { cod = match.codigo; dsc = match.desc; }
                                                 this.queue.push({
                                                     codigo: cod, desc: dsc,
@@ -2567,7 +2599,11 @@
                         if (added === 0 && GlobalApp.data.length > 0) {
                             let textLower = text.toLowerCase();
                             GlobalApp.data.forEach(p => {
-                                if (textLower.includes(p.codigo.toLowerCase()) || (p.desc.length > 6 && textLower.includes(p.desc.toLowerCase()))) {
+                                if (
+                                    textLower.includes(p.codigo.toLowerCase()) ||
+                                    (p.desc.length > 6 && textLower.includes(p.desc.toLowerCase())) ||
+                                    (p.descAlt && p.descAlt.length > 6 && textLower.includes(p.descAlt.toLowerCase()))
+                                ) {
                                     if (!this.queue.find(q => q.codigo === p.codigo && q.bodega === pdfBodega)) {
                                         this.queue.push({
                                             codigo: p.codigo, desc: p.desc,
