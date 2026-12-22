@@ -31,8 +31,9 @@
             --row-hover: var(--surface2);
             --solid-surface: var(--surface);
             /* Parámetros calibrables de hoja A4 (3x10 etiquetas) */
-            --lbl-w: 64mm;
-            --lbl-gap: 4mm;
+            --lbl-w: 66mm;
+            --lbl-gap: 6mm;
+            --lbl-col3-x: 2mm;
             --lbl-pt: 15.5mm;
             --lbl-pb: 11.5mm;
             --lbl-offset-x: 0mm;
@@ -823,7 +824,7 @@
         .page-info { font-size: 12px; font-weight: 700; color: var(--text-muted); }
 
         /* ==============================================================
-           7. COMPONENTES ESPECÍFICOS: ETIQUETAS (DISEÑO OPTIMIZADO)
+           7. COMPONENTES ESPECÍFICOS: ETIQUETAS (TIPOGRAFÍA LEGIBLE)
            ============================================================== */
         .badge-stock { background: var(--surface2); color: var(--text); padding: 3px 8px; border-radius: var(--radius-sm); font-size: 10px; font-weight: 800; border: 1px solid var(--border);}
         .badge-stock-zero { background: rgba(248, 113, 113, 0.16); color: var(--sys-red); padding: 1px 5px; border-radius: 4px; font-size: 9px; font-weight: 800; border: 1px solid var(--sys-red); margin-left: 4px; vertical-align: middle; }
@@ -876,12 +877,17 @@
             flex-direction: row;
             align-items: center;
             box-sizing: border-box;
-            padding: 1.4mm 2.2mm;
+            padding: 1.2mm 1.6mm;
             background: #fff;
             color: #000;
             cursor: grab;
             position: relative;
             overflow: hidden;
+        }
+        /* Desplazamiento exclusivo a la derecha para la 3.ª columna */
+        .label-slot:nth-child(3n) .label-content {
+            padding-left: calc(1.6mm + var(--lbl-col3-x));
+            padding-right: 1.5mm;
         }
         .label-content:active { cursor: grabbing; }
         .label-content.invisible { opacity: 0.4; transform: scale(0.95); }
@@ -901,13 +907,13 @@
 
         /* Columna de datos (Bodega / Ubicación / OC / Fecha) */
         .left-col {
-            width: 28%;
+            width: 17.5mm;
             flex-shrink: 0;
             height: 100%;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            padding-right: 0.8mm;
+            padding-right: 0.6mm;
             box-sizing: border-box;
             text-align: left;
             overflow: hidden;
@@ -915,8 +921,8 @@
         .divider-print {
             width: 0;
             height: 82%;
-            border-left: 1.2px solid #000000;
-            margin: 0 1.2mm;
+            border-left: 1.4px solid #000000;
+            margin: 0 1mm;
             flex-shrink: 0;
         }
         .info-col {
@@ -931,17 +937,17 @@
             overflow: hidden;
         }
         .qr-col {
-            width: 16.5mm;
+            width: 14.5mm;
             flex-shrink: 0;
             height: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-left: 1.2mm;
+            margin-left: 0.8mm;
         }
         .qr-svg {
-            width: 16mm;
-            height: 16mm;
+            width: 14mm;
+            height: 14mm;
             display: block;
             shape-rendering: crispEdges;
         }
@@ -955,77 +961,78 @@
         .barcode-svg {
             width: 100%;
             max-width: 100%;
-            height: 8.5mm;
+            height: 9mm;
             display: block;
         }
 
-        .data-group { margin-bottom: 1.1mm; line-height: 1.05; }
+        .data-group { margin-bottom: 1.2mm; line-height: 1.06; }
         .data-group:last-child { margin-bottom: 0; }
         .t-title {
-            font-size: 4.5pt;
+            font-size: 5.5pt;
             font-weight: 700;
             color: #000000;
             text-transform: uppercase;
-            letter-spacing: 0.15px;
-            line-height: 1;
+            letter-spacing: 0.1px;
+            line-height: 1.02;
             margin-bottom: 0.25mm;
         }
         .t-value {
-            font-size: 6pt;
+            font-size: 7pt;
             font-weight: 800;
             color: #000000;
             text-transform: uppercase;
-            line-height: 1.05;
+            line-height: 1.06;
             letter-spacing: -0.15px;
             overflow-wrap: break-word;
             word-break: normal;
         }
-        .label-content.dense-left .data-group { margin-bottom: 0.55mm; }
-        .label-content.dense-left .t-title { font-size: 4.2pt; }
-        .label-content.dense-left .t-value { font-size: 5.6pt; }
+        .label-content.dense-left .data-group { margin-bottom: 0.7mm; }
+        .label-content.dense-left .t-title { font-size: 5pt; }
+        .label-content.dense-left .t-value { font-size: 6.4pt; }
         .val-blue { color: #0284c7 !important; }
 
         /* Jerarquía Descripción + SKU monoespaciado */
         .t-desc {
-            font-size: 8.5pt;
+            font-size: 9.5pt;
             font-weight: 700;
             color: #000000;
             text-transform: uppercase;
             margin-bottom: 1.5mm;
-            line-height: 1.08;
+            line-height: 1.06;
             display: -webkit-box;
-            -webkit-line-clamp: 3;
+            -webkit-line-clamp: 4;
             -webkit-box-orient: vertical;
             overflow: hidden;
             text-overflow: ellipsis;
+            overflow-wrap: break-word;
             width: 100%;
         }
         .t-code {
             font-family: 'Consolas', 'Courier New', monospace;
-            font-size: 9pt;
+            font-size: 9.5pt;
             font-weight: 900;
             color: #000000;
-            letter-spacing: 0.2px;
-            line-height: 1;
+            letter-spacing: 0.15px;
+            line-height: 1.02;
             white-space: nowrap;
         }
 
         /* Ajustes según modo activo */
-        .label-content.mode-qr .t-desc { font-size: 7.4pt; margin-bottom: 1.2mm; }
-        .label-content.mode-qr .t-code { font-size: 8.4pt; }
-        .label-content.mode-qr.no-left .t-desc { font-size: 9pt; margin-bottom: 1.8mm; }
-        .label-content.mode-qr.no-left .t-code { font-size: 10pt; }
-        .label-content.mode-qr.no-left .qr-col { width: 18.5mm; }
-        .label-content.mode-qr.no-left .qr-svg { width: 18mm; height: 18mm; }
+        .label-content.mode-qr .t-desc { font-size: 8.5pt; margin-bottom: 1.4mm; }
+        .label-content.mode-qr .t-code { font-size: 9pt; }
+        .label-content.mode-qr.no-left .t-desc { font-size: 10pt; margin-bottom: 1.8mm; }
+        .label-content.mode-qr.no-left .t-code { font-size: 10.5pt; }
+        .label-content.mode-qr.no-left .qr-col { width: 19.5mm; margin-left: 1.4mm; }
+        .label-content.mode-qr.no-left .qr-svg { width: 19mm; height: 19mm; }
 
-        .label-content.mode-barcode .t-desc { font-size: 7.2pt; -webkit-line-clamp: 2; margin-bottom: 0.6mm; }
-        .label-content.mode-barcode .t-code { font-size: 8pt; }
-        .label-content.mode-barcode.no-left .t-desc { font-size: 8.4pt; }
-        .label-content.mode-barcode.no-left .t-code { font-size: 9pt; }
+        .label-content.mode-barcode .t-desc { font-size: 8.5pt; -webkit-line-clamp: 2; margin-bottom: 0.6mm; }
+        .label-content.mode-barcode .t-code { font-size: 9pt; }
+        .label-content.mode-barcode.no-left .t-desc { font-size: 9.5pt; }
+        .label-content.mode-barcode.no-left .t-code { font-size: 10pt; }
 
-        .label-content.mode-none .t-desc { font-size: 9.2pt; margin-bottom: 2mm; }
+        .label-content.mode-none .t-desc { font-size: 10pt; margin-bottom: 2mm; }
         .label-content.mode-none .t-code { font-size: 9.5pt; }
-        .label-content.mode-none.no-left .t-desc { font-size: 10.5pt; }
+        .label-content.mode-none.no-left .t-desc { font-size: 11.5pt; }
         .label-content.mode-none.no-left .t-code { font-size: 11pt; }
 
         /* Notificación flotante sutil */
@@ -1375,15 +1382,19 @@
                             <div class="lbl-cal-grid">
                                 <div class="lbl-cal-field">
                                     <span>Ancho</span>
-                                    <input type="number" step="0.5" min="55" max="68" id="lbl-cal-w" class="pl-input" value="64" oninput="LblApp.updateLabelConfig()">
+                                    <input type="number" step="0.5" min="55" max="68" id="lbl-cal-w" class="pl-input" value="66" oninput="LblApp.updateLabelConfig()">
                                 </div>
                                 <div class="lbl-cal-field">
                                     <span>Sep. Col.</span>
-                                    <input type="number" step="0.5" min="0" max="10" id="lbl-cal-gap" class="pl-input" value="4" oninput="LblApp.updateLabelConfig()">
+                                    <input type="number" step="0.5" min="0" max="10" id="lbl-cal-gap" class="pl-input" value="6" oninput="LblApp.updateLabelConfig()">
                                 </div>
-                                <div class="lbl-cal-field">
+                                <div class="lbl-cal-field" title="Mueve el contenido SOLO de la 3.ª columna hacia la derecha">
+                                    <span>Col. 3 →</span>
+                                    <input type="number" step="0.5" min="0" max="8" id="lbl-cal-col3x" class="pl-input" value="2" oninput="LblApp.updateLabelConfig()">
+                                </div>
+                                <div class="lbl-cal-field" title="Positivo mueve toda la hoja a la derecha; negativo a la izquierda">
                                     <span>Despl. X</span>
-                                    <input type="number" step="0.5" min="-8" max="8" id="lbl-cal-ox" class="pl-input" value="0" oninput="LblApp.updateLabelConfig()" title="Negativo mueve a la izquierda, positivo a la derecha">
+                                    <input type="number" step="0.5" min="-8" max="8" id="lbl-cal-ox" class="pl-input" value="0" oninput="LblApp.updateLabelConfig()">
                                 </div>
                                 <div class="lbl-cal-field">
                                     <span>M. Sup.</span>
@@ -1393,10 +1404,10 @@
                                     <span>M. Inf.</span>
                                     <input type="number" step="0.5" min="0" max="25" id="lbl-cal-pb" class="pl-input" value="11.5" oninput="LblApp.updateLabelConfig()">
                                 </div>
-                                <div class="lbl-cal-field" style="justify-content: flex-end;">
-                                    <button type="button" class="btn-outline" style="height: 26px; font-size: 9px; padding: 0 4px;" onclick="LblApp.resetCalibration()">Reset</button>
-                                </div>
                             </div>
+                            <button type="button" class="btn-outline" style="height: 26px; font-size: 9px; margin-top: 6px;" onclick="LblApp.resetCalibration()">
+                                Restaurar valores (66 mm / sep. 6 mm / Col. 3 +2 mm)
+                            </button>
                         </div>
                     </div>
 
@@ -2299,6 +2310,7 @@
             allBodegas: [],
             stagedProductIds: new Set(),
             sortAsc: true,
+            cfgStorageKey: 'hub_logistico_label_cfg_v2',
 
             defaultLabelConfig: {
                 codeType: 'qr',
@@ -2306,8 +2318,9 @@
                 showUbicacion: true,
                 showOc: true,
                 showFecha: true,
-                labelWidth: 64,
-                colGap: 4,
+                labelWidth: 66,
+                colGap: 6,
+                col3X: 2,
                 offsetX: 0,
                 padTop: 15.5,
                 padBottom: 11.5
@@ -2317,7 +2330,7 @@
             initLabelConfig() {
                 let cfg = { ...this.defaultLabelConfig };
                 try {
-                    const saved = localStorage.getItem('hub_logistico_label_cfg');
+                    const saved = localStorage.getItem(this.cfgStorageKey);
                     if (saved) cfg = { ...cfg, ...JSON.parse(saved) };
                 } catch (e) {}
                 this.labelConfig = cfg;
@@ -2330,6 +2343,7 @@
 
                 document.getElementById('lbl-cal-w').value = cfg.labelWidth;
                 document.getElementById('lbl-cal-gap').value = cfg.colGap;
+                document.getElementById('lbl-cal-col3x').value = cfg.col3X;
                 document.getElementById('lbl-cal-ox').value = cfg.offsetX;
                 document.getElementById('lbl-cal-pt').value = cfg.padTop;
                 document.getElementById('lbl-cal-pb').value = cfg.padBottom;
@@ -2348,14 +2362,15 @@
                     showUbicacion: document.getElementById('lbl-cfg-ubicacion').checked,
                     showOc: document.getElementById('lbl-cfg-oc').checked,
                     showFecha: document.getElementById('lbl-cfg-fecha').checked,
-                    labelWidth: Math.min(68, Math.max(55, numOr('lbl-cal-w', 64))),
-                    colGap: Math.min(10, Math.max(0, numOr('lbl-cal-gap', 4))),
+                    labelWidth: Math.min(68, Math.max(55, numOr('lbl-cal-w', 66))),
+                    colGap: Math.min(10, Math.max(0, numOr('lbl-cal-gap', 6))),
+                    col3X: Math.min(8, Math.max(0, numOr('lbl-cal-col3x', 2))),
                     offsetX: Math.min(8, Math.max(-8, numOr('lbl-cal-ox', 0))),
                     padTop: Math.min(25, Math.max(0, numOr('lbl-cal-pt', 15.5))),
                     padBottom: Math.min(25, Math.max(0, numOr('lbl-cal-pb', 11.5)))
                 };
                 try {
-                    localStorage.setItem('hub_logistico_label_cfg', JSON.stringify(this.labelConfig));
+                    localStorage.setItem(this.cfgStorageKey, JSON.stringify(this.labelConfig));
                 } catch (e) {}
 
                 this.applyCalibrationVars();
@@ -2367,6 +2382,7 @@
                 const root = document.documentElement.style;
                 root.setProperty('--lbl-w', `${cfg.labelWidth}mm`);
                 root.setProperty('--lbl-gap', `${cfg.colGap}mm`);
+                root.setProperty('--lbl-col3-x', `${cfg.col3X}mm`);
                 root.setProperty('--lbl-offset-x', `${cfg.offsetX}mm`);
                 root.setProperty('--lbl-pt', `${cfg.padTop}mm`);
                 root.setProperty('--lbl-pb', `${cfg.padBottom}mm`);
@@ -2387,11 +2403,12 @@
             resetCalibration() {
                 document.getElementById('lbl-cal-w').value = this.defaultLabelConfig.labelWidth;
                 document.getElementById('lbl-cal-gap').value = this.defaultLabelConfig.colGap;
+                document.getElementById('lbl-cal-col3x').value = this.defaultLabelConfig.col3X;
                 document.getElementById('lbl-cal-ox').value = this.defaultLabelConfig.offsetX;
                 document.getElementById('lbl-cal-pt').value = this.defaultLabelConfig.padTop;
                 document.getElementById('lbl-cal-pb').value = this.defaultLabelConfig.padBottom;
                 this.updateLabelConfig();
-                GlobalApp.showToast('Calibración de hoja A4 restaurada (64 mm / sep. 4 mm)');
+                GlobalApp.showToast('Calibración restaurada (66 mm / sep. 6 mm / Col. 3 +2 mm)');
             },
 
             getTodayLabelDate() {
@@ -2410,7 +2427,7 @@
                     qr.addData(clean);
                     qr.make();
                     const count = qr.getModuleCount();
-                    const pad = 2;
+                    const pad = 1;
                     const size = count + pad * 2;
                     let pathD = '';
                     for (let r = 0; r < count; r++) {
@@ -2437,7 +2454,7 @@
                         displayValue: false,
                         margin: 4,
                         width: 1.35,
-                        height: 30,
+                        height: 32,
                         lineColor: '#000000',
                         background: '#ffffff'
                     });
@@ -3129,7 +3146,6 @@
                             content.draggable = true;
                             LblApp.makeDraggable(content);
 
-                            // Construir solo los campos activados en columna izquierda
                             const leftFields = [];
                             if (cfg.showBodega) {
                                 leftFields.push(`<div class="data-group"><div class="t-title">BODEGA</div><div class="t-value">${GlobalApp.escapeHtml(item.bodega || '-')}</div></div>`);
@@ -3153,7 +3169,6 @@
                             if (isDense) classes.push('dense-left');
                             content.className = classes.join(' ');
 
-                            // Generar SVG en caché para el SKU limpio
                             const cleanSku = String(item.codigo || '').trim();
                             let codeSvg = '';
                             if (cfg.codeType !== 'none' && cleanSku) {
@@ -3204,7 +3219,7 @@
                 if(content) content.remove();
             },
 
-            // Impresión aislada multi-hoja (garantiza TODAS las páginas + calibración exacta)
+            // Impresión aislada multi-hoja (misma geometría y tipografía que vista previa)
             imprimir() {
                 if (this.queue.length === 0) return;
                 const cont = document.getElementById('lbl-print-container');
@@ -3276,28 +3291,32 @@
         display: flex;
         flex-direction: row;
         align-items: center;
-        padding: 1.4mm 2.2mm;
+        padding: 1.2mm 1.6mm;
         background: #ffffff;
         color: #000000;
         overflow: hidden;
     }
+    .label-slot:nth-child(3n) .label-content {
+        padding-left: calc(1.6mm + ${cfg.col3X}mm);
+        padding-right: 1.5mm;
+    }
     .label-actions { display: none !important; }
     .left-col {
-        width: 28%;
+        width: 17.5mm;
         flex-shrink: 0;
         height: 100%;
         display: flex;
         flex-direction: column;
         justify-content: center;
-        padding-right: 0.8mm;
+        padding-right: 0.6mm;
         text-align: left;
         overflow: hidden;
     }
     .divider-print {
         width: 0;
         height: 82%;
-        border-left: 1.2px solid #000000;
-        margin: 0 1.2mm;
+        border-left: 1.4px solid #000000;
+        margin: 0 1mm;
         flex-shrink: 0;
     }
     .info-col {
@@ -3312,40 +3331,40 @@
         overflow: hidden;
     }
     .qr-col {
-        width: 16.5mm;
+        width: 14.5mm;
         flex-shrink: 0;
         height: 100%;
         display: flex;
         align-items: center;
         justify-content: center;
-        margin-left: 1.2mm;
+        margin-left: 0.8mm;
     }
-    .qr-svg { width: 16mm; height: 16mm; display: block; shape-rendering: crispEdges; }
+    .qr-svg { width: 14mm; height: 14mm; display: block; shape-rendering: crispEdges; }
     .barcode-wrap { width: 100%; display: flex; align-items: center; justify-content: center; margin: 0.5mm 0 0.4mm 0; }
-    .barcode-svg { width: 100%; max-width: 100%; height: 8.5mm; display: block; }
-    .data-group { margin-bottom: 1.1mm; line-height: 1.05; }
+    .barcode-svg { width: 100%; max-width: 100%; height: 9mm; display: block; }
+    .data-group { margin-bottom: 1.2mm; line-height: 1.06; }
     .data-group:last-child { margin-bottom: 0; }
-    .t-title { font-size: 4.5pt; font-weight: 700; color: #000000; text-transform: uppercase; letter-spacing: 0.15px; line-height: 1; margin-bottom: 0.25mm; }
-    .t-value { font-size: 6pt; font-weight: 800; color: #000000; text-transform: uppercase; line-height: 1.05; letter-spacing: -0.15px; overflow-wrap: break-word; word-break: normal; }
-    .label-content.dense-left .data-group { margin-bottom: 0.55mm; }
-    .label-content.dense-left .t-title { font-size: 4.2pt; }
-    .label-content.dense-left .t-value { font-size: 5.6pt; }
+    .t-title { font-size: 5.5pt; font-weight: 700; color: #000000; text-transform: uppercase; letter-spacing: 0.1px; line-height: 1.02; margin-bottom: 0.25mm; }
+    .t-value { font-size: 7pt; font-weight: 800; color: #000000; text-transform: uppercase; line-height: 1.06; letter-spacing: -0.15px; overflow-wrap: break-word; word-break: normal; }
+    .label-content.dense-left .data-group { margin-bottom: 0.7mm; }
+    .label-content.dense-left .t-title { font-size: 5pt; }
+    .label-content.dense-left .t-value { font-size: 6.4pt; }
     .val-blue { color: #0284c7 !important; }
-    .t-desc { font-size: 8.5pt; font-weight: 700; color: #000000; text-transform: uppercase; margin-bottom: 1.5mm; line-height: 1.08; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; width: 100%; }
-    .t-code { font-family: 'Consolas', 'Courier New', monospace; font-size: 9pt; font-weight: 900; color: #000000; letter-spacing: 0.2px; line-height: 1; white-space: nowrap; }
-    .label-content.mode-qr .t-desc { font-size: 7.4pt; margin-bottom: 1.2mm; }
-    .label-content.mode-qr .t-code { font-size: 8.4pt; }
-    .label-content.mode-qr.no-left .t-desc { font-size: 9pt; margin-bottom: 1.8mm; }
-    .label-content.mode-qr.no-left .t-code { font-size: 10pt; }
-    .label-content.mode-qr.no-left .qr-col { width: 18.5mm; }
-    .label-content.mode-qr.no-left .qr-svg { width: 18mm; height: 18mm; }
-    .label-content.mode-barcode .t-desc { font-size: 7.2pt; -webkit-line-clamp: 2; margin-bottom: 0.6mm; }
-    .label-content.mode-barcode .t-code { font-size: 8pt; }
-    .label-content.mode-barcode.no-left .t-desc { font-size: 8.4pt; }
-    .label-content.mode-barcode.no-left .t-code { font-size: 9pt; }
-    .label-content.mode-none .t-desc { font-size: 9.2pt; margin-bottom: 2mm; }
+    .t-desc { font-size: 9.5pt; font-weight: 700; color: #000000; text-transform: uppercase; margin-bottom: 1.5mm; line-height: 1.06; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; overflow-wrap: break-word; width: 100%; }
+    .t-code { font-family: 'Consolas', 'Courier New', monospace; font-size: 9.5pt; font-weight: 900; color: #000000; letter-spacing: 0.15px; line-height: 1.02; white-space: nowrap; }
+    .label-content.mode-qr .t-desc { font-size: 8.5pt; margin-bottom: 1.4mm; }
+    .label-content.mode-qr .t-code { font-size: 9pt; }
+    .label-content.mode-qr.no-left .t-desc { font-size: 10pt; margin-bottom: 1.8mm; }
+    .label-content.mode-qr.no-left .t-code { font-size: 10.5pt; }
+    .label-content.mode-qr.no-left .qr-col { width: 19.5mm; margin-left: 1.4mm; }
+    .label-content.mode-qr.no-left .qr-svg { width: 19mm; height: 19mm; }
+    .label-content.mode-barcode .t-desc { font-size: 8.5pt; -webkit-line-clamp: 2; margin-bottom: 0.6mm; }
+    .label-content.mode-barcode .t-code { font-size: 9pt; }
+    .label-content.mode-barcode.no-left .t-desc { font-size: 9.5pt; }
+    .label-content.mode-barcode.no-left .t-code { font-size: 10pt; }
+    .label-content.mode-none .t-desc { font-size: 10pt; margin-bottom: 2mm; }
     .label-content.mode-none .t-code { font-size: 9.5pt; }
-    .label-content.mode-none.no-left .t-desc { font-size: 10.5pt; }
+    .label-content.mode-none.no-left .t-desc { font-size: 11.5pt; }
     .label-content.mode-none.no-left .t-code { font-size: 11pt; }
 </style>
 </head>
